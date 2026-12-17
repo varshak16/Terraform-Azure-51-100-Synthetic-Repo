@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_148/FN/case_05",
+  "rule_id": "CKV_AZURE_148",
+  "category": "FN",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "The resource explicitly requires TLS 1.2 rather than TLS 1.0 or 1.1.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_redis_cache.target",
+  "relative_path": "cases/CKV_AZURE_148/FN/case_05",
+  "hcl_sha256": "3b70e56142300040d4d4c49170f44b9c702f04d11de5c95f2e3fd1335c6d5ca3",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_redis_cache.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_redis_cache.target.minimum_tls_version",
+      "effective_value": "1.0"
+    }
+  ],
+  "excel_row": 665,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

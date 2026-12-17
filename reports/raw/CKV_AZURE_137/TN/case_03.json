@@ -1,0 +1,104 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_137",
+                "bc_check_id": null,
+                "check_name": "Ensure ACR admin account is disabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "admin_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        17,
+                        "resource \"azurerm_container_registry\" \"target\" {\n"
+                    ],
+                    [
+                        18,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        19,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        20,
+                        "  name                = \"syntheticregistry\"\n"
+                    ],
+                    [
+                        21,
+                        "  sku                 = var.probe_01\n"
+                    ],
+                    [
+                        22,
+                        "  admin_enabled       = var.probe_02\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_137/TN/case_03/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_137/TN/case_03/main.tf",
+                "file_line_range": [
+                    17,
+                    23
+                ],
+                "resource": "azurerm_container_registry.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.ACRAdminAccountDisabled",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_137/TN/case_03/main.tf",
+                "breadcrumbs": {
+                    "sku": [
+                        {
+                            "type": "variable",
+                            "name": "probe_01",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_137/TN/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "admin_enabled": [
+                        {
+                            "type": "variable",
+                            "name": "probe_02",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_137/TN/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

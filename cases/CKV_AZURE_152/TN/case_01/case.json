@@ -1,0 +1,39 @@
+{
+  "case_id": "CKV_AZURE_152/TN/case_01",
+  "rule_id": "CKV_AZURE_152",
+  "category": "TN",
+  "case_number": 1,
+  "scenario": "literal",
+  "scenario_description": "Direct literal declarations establish the baseline.",
+  "objective": "A Consumption_0 API Management service enables its client-certificate flag for an mTLS-required workload.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_api_management.target",
+  "relative_path": "cases/CKV_AZURE_152/TN/case_01",
+  "hcl_sha256": "034eaede6aef38ca048b5805900241166800d4ad6aa71c784072565e0f4ca8ec",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_api_management.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_api_management.target.sku_name",
+      "effective_value": "Consumption_0"
+    },
+    {
+      "attribute": "azurerm_api_management.target.client_certificate_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 670,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "Consumption_0 is the provider's valid SKU. The local check compares Consumption, so UNKNOWN/absent target results must remain unclassified. Certificate trust-policy enforcement is outside this flag test."
+  ],
+  "schema_references": [
+    "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management"
+  ],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

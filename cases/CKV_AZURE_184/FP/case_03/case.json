@@ -1,0 +1,35 @@
+{
+  "case_id": "CKV_AZURE_184/FP/case_03",
+  "rule_id": "CKV_AZURE_184",
+  "category": "FP",
+  "case_number": 3,
+  "scenario": "try_fallback",
+  "scenario_description": "try() falls back after indexing an empty tuple.",
+  "objective": "The explicit local_auth_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_configuration.target",
+  "relative_path": "cases/CKV_AZURE_184/FP/case_03",
+  "hcl_sha256": "d914fddb417fff75cdce7ffeb5d0c070cccf3baa2d23fcf772d2ac785b2fe97a",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_configuration.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_configuration.target.sku",
+      "effective_value": "standard"
+    },
+    {
+      "attribute": "azurerm_app_configuration.target.local_auth_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 705,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

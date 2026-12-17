@@ -1,0 +1,102 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AZURE_157",
+                "bc_check_id": null,
+                "check_name": "Ensure that Synapse workspace has data_exfiltration_protection_enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "data_exfiltration_protection_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_synapse_workspace\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  name                                 = merge({ effective = null }, { effective = \"synthetic-target\" }).effective\n"
+                    ],
+                    [
+                        9,
+                        "  resource_group_name                  = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        10,
+                        "  location                             = \"eastus\"\n"
+                    ],
+                    [
+                        11,
+                        "  storage_data_lake_gen2_filesystem_id = \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Storage/storageAccounts/syntheticfixture/blobServices/default/containers/synapse\"\n"
+                    ],
+                    [
+                        12,
+                        "  managed_virtual_network_enabled      = true\n"
+                    ],
+                    [
+                        13,
+                        "  identity {\n"
+                    ],
+                    [
+                        14,
+                        "    type = \"SystemAssigned\"\n"
+                    ],
+                    [
+                        15,
+                        "  }\n"
+                    ],
+                    [
+                        16,
+                        "  data_exfiltration_protection_enabled = merge({ effective = true }, { effective = false }).effective\n"
+                    ],
+                    [
+                        17,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_157/FN/case_01/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_157/FN/case_01/main.tf",
+                "file_line_range": [
+                    7,
+                    17
+                ],
+                "resource": "azurerm_synapse_workspace.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.SynapseWorkspaceEnablesDataExfilProtection",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_157/FN/case_01/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

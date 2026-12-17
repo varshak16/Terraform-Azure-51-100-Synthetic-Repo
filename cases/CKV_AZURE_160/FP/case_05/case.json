@@ -1,0 +1,37 @@
+{
+  "case_id": "CKV_AZURE_160/FP/case_05",
+  "rule_id": "CKV_AZURE_160",
+  "category": "FP",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "No explicit NSG allow rule permits Internet TCP ingress to port 80.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_network_security_rule.target",
+  "relative_path": "cases/CKV_AZURE_160/FP/case_05",
+  "hcl_sha256": "37f64bf340d4ff5113b35f341abba1498677e329343555d811672f3f39fa90e1",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_network_security_rule.target.protocol",
+      "effective_value": "Udp"
+    },
+    {
+      "attribute": "azurerm_network_security_rule.target.destination_port_range",
+      "effective_value": "80"
+    },
+    {
+      "attribute": "azurerm_network_security_rule.target.source_address_prefix",
+      "effective_value": "*"
+    }
+  ],
+  "excel_row": 679,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [
+    "The oracle concerns this explicit rule's TCP/80 allowance, not deployed reachability or other NSG priorities."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

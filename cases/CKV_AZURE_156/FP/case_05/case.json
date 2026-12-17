@@ -1,0 +1,27 @@
+{
+  "case_id": "CKV_AZURE_156/FP/case_05",
+  "rule_id": "CKV_AZURE_156",
+  "category": "FP",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "The declared SQL database auditing policy explicitly enables log monitoring.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_mssql_database_extended_auditing_policy.target",
+  "relative_path": "cases/CKV_AZURE_156/FP/case_05",
+  "hcl_sha256": "ff54b410134b980e46a4085dd56008aa4dc20b8d100ee2fe60a3754aa6e3e0d5",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_mssql_database_extended_auditing_policy.target.log_monitoring_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 674,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

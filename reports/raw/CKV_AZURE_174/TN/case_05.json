@@ -1,0 +1,94 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_174",
+                "bc_check_id": null,
+                "check_name": "Ensure API management public access is disabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "public_network_access_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_api_management\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  name                          = length([\"selected\"]) == 1 ? \"synthetic-target\" : \"unselected\"\n"
+                    ],
+                    [
+                        9,
+                        "  resource_group_name           = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        10,
+                        "  location                      = \"eastus\"\n"
+                    ],
+                    [
+                        11,
+                        "  publisher_name                = \"Synthetic\"\n"
+                    ],
+                    [
+                        12,
+                        "  publisher_email               = \"owner@example.invalid\"\n"
+                    ],
+                    [
+                        13,
+                        "  sku_name                      = \"Developer_1\"\n"
+                    ],
+                    [
+                        14,
+                        "  public_network_access_enabled = length([\"selected\"]) == 1 ? false : true\n"
+                    ],
+                    [
+                        15,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_174/TN/case_05/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_174/TN/case_05/main.tf",
+                "file_line_range": [
+                    7,
+                    15
+                ],
+                "resource": "azurerm_api_management.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.APIManagementPublicAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_174/TN/case_05/main.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

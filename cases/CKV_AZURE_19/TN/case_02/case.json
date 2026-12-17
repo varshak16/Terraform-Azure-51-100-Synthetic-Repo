@@ -1,0 +1,27 @@
+{
+  "case_id": "CKV_AZURE_19/TN/case_02",
+  "rule_id": "CKV_AZURE_19",
+  "category": "TN",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The explicitly declared Defender resource type uses Standard under the adopted subscription policy.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_security_center_subscription_pricing.target",
+  "relative_path": "cases/CKV_AZURE_19/TN/case_02",
+  "hcl_sha256": "47e1bea6a3a3dde22ae1af175b62f1ffb8b6c7e6db4e99920b8100ba31378fd4",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_security_center_subscription_pricing.target.tier",
+      "effective_value": "Standard"
+    }
+  ],
+  "excel_row": 711,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

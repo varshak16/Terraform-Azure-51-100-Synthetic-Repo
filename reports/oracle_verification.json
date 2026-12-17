@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "terraform_version": "1.9.8",
+  "cases_verified": 1000,
+  "effective_values_verified": 2056,
+  "mismatches": [],
+  "method": "Terraform console evaluates exact fixture expression semantics in a provider-free module; every parsed fixture is compared with the captured model first.",
+  "provider_schema_validated": false,
+  "azure_resources_deployed": false
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_176/TN/case_01",
+  "rule_id": "CKV_AZURE_176",
+  "category": "TN",
+  "case_number": 1,
+  "scenario": "literal",
+  "scenario_description": "Direct literal declarations establish the baseline.",
+  "objective": "The resource declares a managed identity for the fixture's required identity-based integration.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_web_pubsub.target",
+  "relative_path": "cases/CKV_AZURE_176/TN/case_01",
+  "hcl_sha256": "d121644f97df0cb4123e1fc34316cce90cf498fac1a05cf0e1ab5b6639c899cd",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_web_pubsub.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_web_pubsub.target.identity[0].type",
+      "effective_value": "SystemAssigned"
+    }
+  ],
+  "excel_row": 696,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_132/TP/case_02",
+  "rule_id": "CKV_AZURE_132",
+  "category": "TP",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The explicit access_key_metadata_writes_enabled setting is false.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_cosmosdb_account.target",
+  "relative_path": "cases/CKV_AZURE_132/TP/case_02",
+  "hcl_sha256": "a3cc7963a7d9a970043be1d8c876a33d9de209c1386c41a5c1e22db74e2c8cea",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_cosmosdb_account.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_cosmosdb_account.target.access_key_metadata_writes_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 648,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

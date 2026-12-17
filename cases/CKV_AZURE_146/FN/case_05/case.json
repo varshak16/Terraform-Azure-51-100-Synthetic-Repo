@@ -1,0 +1,27 @@
+{
+  "case_id": "CKV_AZURE_146/FN/case_05",
+  "rule_id": "CKV_AZURE_146",
+  "category": "FN",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "The declared PostgreSQL log_retention parameter is on.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_postgresql_configuration.target",
+  "relative_path": "cases/CKV_AZURE_146/FN/case_05",
+  "hcl_sha256": "a8ffd9ea7cf9aeb62b1f460c5dfa7e6a2753771395b630b8bb35c92a77716385",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_postgresql_configuration.target.value",
+      "effective_value": "off"
+    }
+  ],
+  "excel_row": 663,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

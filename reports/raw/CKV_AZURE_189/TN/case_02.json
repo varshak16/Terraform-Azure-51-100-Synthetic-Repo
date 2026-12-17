@@ -1,0 +1,144 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_189",
+                "bc_check_id": null,
+                "check_name": "Ensure that Azure Key Vault disables public network access",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "public_network_access_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        14,
+                        "resource \"azurerm_key_vault\" \"target\" {\n"
+                    ],
+                    [
+                        15,
+                        "  name                          = local.probe_01\n"
+                    ],
+                    [
+                        16,
+                        "  resource_group_name           = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        17,
+                        "  location                      = \"eastus\"\n"
+                    ],
+                    [
+                        18,
+                        "  tenant_id                     = \"11111111-1111-1111-1111-111111111111\"\n"
+                    ],
+                    [
+                        19,
+                        "  sku_name                      = \"standard\"\n"
+                    ],
+                    [
+                        20,
+                        "  public_network_access_enabled = local.probe_02\n"
+                    ],
+                    [
+                        21,
+                        "  network_acls {\n"
+                    ],
+                    [
+                        22,
+                        "    default_action = local.probe_03\n"
+                    ],
+                    [
+                        23,
+                        "    bypass         = \"None\"\n"
+                    ],
+                    [
+                        24,
+                        "    ip_rules       = local.probe_04\n"
+                    ],
+                    [
+                        25,
+                        "  }\n"
+                    ],
+                    [
+                        26,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_189/TN/case_02/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_189/TN/case_02/main.tf",
+                "file_line_range": [
+                    14,
+                    26
+                ],
+                "resource": "azurerm_key_vault.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.KeyVaultDisablesPublicNetworkAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_189/TN/case_02/main.tf",
+                "breadcrumbs": {
+                    "name": [
+                        {
+                            "type": "locals",
+                            "name": "probe_01",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_189/TN/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "public_network_access_enabled": [
+                        {
+                            "type": "locals",
+                            "name": "probe_02",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_189/TN/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "network_acls.default_action": [
+                        {
+                            "type": "locals",
+                            "name": "probe_03",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_189/TN/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "network_acls.ip_rules": [
+                        {
+                            "type": "locals",
+                            "name": "probe_04",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_189/TN/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "CKV_AZURE_146/TP/case_05",
+  "rule_id": "CKV_AZURE_146",
+  "category": "TP",
+  "case_number": 5,
+  "scenario": "conditional",
+  "scenario_description": "A known conditional selects the effective control value.",
+  "objective": "The declared PostgreSQL log_retention parameter is on.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_postgresql_configuration.target",
+  "relative_path": "cases/CKV_AZURE_146/TP/case_05",
+  "hcl_sha256": "43e8d7a057a9c7b69edb310016006ba46f58c116cbd616509bc90bfe16a90fb3",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_postgresql_configuration.target.value",
+      "effective_value": "off"
+    }
+  ],
+  "excel_row": 663,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

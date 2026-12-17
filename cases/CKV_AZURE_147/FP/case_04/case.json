@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_147/FP/case_04",
+  "rule_id": "CKV_AZURE_147",
+  "category": "FP",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "The resource explicitly requires TLS 1.2 rather than TLS 1.0 or 1.1.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_postgresql_server.target",
+  "relative_path": "cases/CKV_AZURE_147/FP/case_04",
+  "hcl_sha256": "3dcb656a3d9d51ece23ffbfee053bb79e85e3ee452ed3417bb90b581b2cde422",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_postgresql_server.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_postgresql_server.target.ssl_minimal_tls_version_enforced",
+      "effective_value": "TLS1_2"
+    }
+  ],
+  "excel_row": 664,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

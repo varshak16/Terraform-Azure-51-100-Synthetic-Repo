@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_142/FP/case_04",
+  "rule_id": "CKV_AZURE_142",
+  "category": "FP",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "The explicit local_auth_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_machine_learning_compute_cluster.target",
+  "relative_path": "cases/CKV_AZURE_142/FP/case_04",
+  "hcl_sha256": "b2f90fe78c31f056fcc352483debef7d10ff5533f96cca2fd916b61df79341b4",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_machine_learning_compute_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_machine_learning_compute_cluster.target.local_auth_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 659,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

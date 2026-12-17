@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_17/TN/case_04",
+  "rule_id": "CKV_AZURE_17",
+  "category": "TN",
+  "case_number": 4,
+  "scenario": "map_lookup",
+  "scenario_description": "A map lookup selects the effective control value.",
+  "objective": "The client-certificate flag is enabled for a workload requiring client certificates.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_service.target",
+  "relative_path": "cases/CKV_AZURE_17/TN/case_04",
+  "hcl_sha256": "131b7b49c7a1bde9c700745373b39d95b41a1a5207ae94f7762f12138515e036",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_service.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_service.target.client_cert_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 689,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

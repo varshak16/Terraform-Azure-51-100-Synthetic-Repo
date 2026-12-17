@@ -1,0 +1,33 @@
+{
+  "case_id": "CKV_AZURE_186/TP/case_02",
+  "rule_id": "CKV_AZURE_186",
+  "category": "TP",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The adopted CMK policy requires a Key Vault key identifier and managed identity.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_configuration.target",
+  "relative_path": "cases/CKV_AZURE_186/TP/case_02",
+  "hcl_sha256": "843b1916011a8d47af671ee383980e988dff5aece6cc0ce6cdfdffad570e8140",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_configuration.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_configuration.target.sku",
+      "effective_value": "standard"
+    }
+  ],
+  "excel_row": 707,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "Absent CMK configuration violates this fixture's chosen policy; it does not imply absence of platform-managed encryption. Key permissions and service readiness are not evaluated."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

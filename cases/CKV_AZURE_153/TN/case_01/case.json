@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_153/TN/case_01",
+  "rule_id": "CKV_AZURE_153",
+  "category": "TN",
+  "case_number": 1,
+  "scenario": "literal",
+  "scenario_description": "Direct literal declarations establish the baseline.",
+  "objective": "HTTP requests are redirected to HTTPS by the explicit https_only setting.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_service_slot.target",
+  "relative_path": "cases/CKV_AZURE_153/TN/case_01",
+  "hcl_sha256": "24d916f40fe70f1f534a8d5638a248975044ca7391da46b1c9f0ce3c147c7e44",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_service_slot.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_service_slot.target.https_only",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 671,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

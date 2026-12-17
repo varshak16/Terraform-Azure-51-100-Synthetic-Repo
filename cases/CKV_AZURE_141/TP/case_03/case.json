@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_141/TP/case_03",
+  "rule_id": "CKV_AZURE_141",
+  "category": "TP",
+  "case_number": 3,
+  "scenario": "variable_default",
+  "scenario_description": "Typed input variables supply explicit defaults.",
+  "objective": "The explicit local_account_disabled setting is true.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kubernetes_cluster.target",
+  "relative_path": "cases/CKV_AZURE_141/TP/case_03",
+  "hcl_sha256": "b5b45796a1b2c96ca503489722a3a2240d66311747fa6428297f0d8952c8cec1",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.local_account_disabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 658,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

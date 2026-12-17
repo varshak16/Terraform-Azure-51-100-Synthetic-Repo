@@ -1,0 +1,106 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_181",
+                "bc_check_id": null,
+                "check_name": "Ensure that data explorer/Kusto uses managed identities to access Azure resources securely.",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "identity/[0]/type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_kusto_cluster\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  name                = try([][0], \"synthetic-target\")\n"
+                    ],
+                    [
+                        9,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        10,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        11,
+                        "  sku {\n"
+                    ],
+                    [
+                        12,
+                        "    name     = try([][0], \"Standard_D13_v2\")\n"
+                    ],
+                    [
+                        13,
+                        "    capacity = 2\n"
+                    ],
+                    [
+                        14,
+                        "  }\n"
+                    ],
+                    [
+                        15,
+                        "  identity {\n"
+                    ],
+                    [
+                        16,
+                        "    type = try([][0], \"SystemAssigned\")\n"
+                    ],
+                    [
+                        17,
+                        "  }\n"
+                    ],
+                    [
+                        18,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_181/FP/case_03/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_181/FP/case_03/main.tf",
+                "file_line_range": [
+                    7,
+                    18
+                ],
+                "resource": "azurerm_kusto_cluster.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.DataExplorerServiceIdentity",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_181/FP/case_03/main.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

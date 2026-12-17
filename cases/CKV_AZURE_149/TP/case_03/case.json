@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_149/TP/case_03",
+  "rule_id": "CKV_AZURE_149",
+  "category": "TP",
+  "case_number": 3,
+  "scenario": "variable_default",
+  "scenario_description": "Typed input variables supply explicit defaults.",
+  "objective": "Linux password authentication is explicitly disabled.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_linux_virtual_machine.target",
+  "relative_path": "cases/CKV_AZURE_149/TP/case_03",
+  "hcl_sha256": "6bc897ebb47f2bf196b034840baa5aedbe2211f049781ef11d925d3939ce7a3a",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_linux_virtual_machine.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_linux_virtual_machine.target.disable_password_authentication",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 666,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

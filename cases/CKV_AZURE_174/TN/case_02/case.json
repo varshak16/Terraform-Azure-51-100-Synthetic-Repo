@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_174/TN/case_02",
+  "rule_id": "CKV_AZURE_174",
+  "category": "TN",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The explicit public_network_access_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_api_management.target",
+  "relative_path": "cases/CKV_AZURE_174/TN/case_02",
+  "hcl_sha256": "08e5eb039fed2239965837dec3fd5d2b1b8503f3bb33755cf121fd0036c01982",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_api_management.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_api_management.target.public_network_access_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 694,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

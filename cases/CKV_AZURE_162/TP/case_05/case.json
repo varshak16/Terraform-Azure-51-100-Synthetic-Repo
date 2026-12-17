@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_162/TP/case_05",
+  "rule_id": "CKV_AZURE_162",
+  "category": "TP",
+  "case_number": 5,
+  "scenario": "conditional",
+  "scenario_description": "A known conditional selects the effective control value.",
+  "objective": "The explicit public_network_access_enabled setting is false.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_spring_cloud_api_portal.target",
+  "relative_path": "cases/CKV_AZURE_162/TP/case_05",
+  "hcl_sha256": "b2f36330cbf1e395fa07d5ad4605173fa065c2f127cea879dd9723c12a77cb03",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_spring_cloud_api_portal.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_spring_cloud_api_portal.target.public_network_access_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 681,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

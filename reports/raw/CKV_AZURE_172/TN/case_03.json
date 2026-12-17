@@ -1,0 +1,148 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_172",
+                "bc_check_id": null,
+                "check_name": "Ensure autorotation of Secrets Store CSI Driver secrets for AKS clusters",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "key_vault_secrets_provider/secret_rotation_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        17,
+                        "resource \"azurerm_kubernetes_cluster\" \"target\" {\n"
+                    ],
+                    [
+                        18,
+                        "  name                = var.probe_01\n"
+                    ],
+                    [
+                        19,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        20,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        21,
+                        "  dns_prefix          = \"synthetic\"\n"
+                    ],
+                    [
+                        22,
+                        "  default_node_pool {\n"
+                    ],
+                    [
+                        23,
+                        "    name       = \"system\"\n"
+                    ],
+                    [
+                        24,
+                        "    node_count = 1\n"
+                    ],
+                    [
+                        25,
+                        "    vm_size    = \"Standard_D2_v2\"\n"
+                    ],
+                    [
+                        26,
+                        "  }\n"
+                    ],
+                    [
+                        27,
+                        "  identity {\n"
+                    ],
+                    [
+                        28,
+                        "    type = \"SystemAssigned\"\n"
+                    ],
+                    [
+                        29,
+                        "  }\n"
+                    ],
+                    [
+                        30,
+                        "  key_vault_secrets_provider {\n"
+                    ],
+                    [
+                        31,
+                        "    secret_rotation_enabled  = var.probe_02\n"
+                    ],
+                    [
+                        32,
+                        "    secret_rotation_interval = \"2m\"\n"
+                    ],
+                    [
+                        33,
+                        "  }\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_172/TN/case_03/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_172/TN/case_03/main.tf",
+                "file_line_range": [
+                    17,
+                    34
+                ],
+                "resource": "azurerm_kubernetes_cluster.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.AKSSecretStoreRotation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_172/TN/case_03/main.tf",
+                "breadcrumbs": {
+                    "name": [
+                        {
+                            "type": "variable",
+                            "name": "probe_01",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_172/TN/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "key_vault_secrets_provider.secret_rotation_enabled": [
+                        {
+                            "type": "variable",
+                            "name": "probe_02",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_172/TN/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

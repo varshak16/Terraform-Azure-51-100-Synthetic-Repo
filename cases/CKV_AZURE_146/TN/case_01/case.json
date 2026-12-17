@@ -1,0 +1,27 @@
+{
+  "case_id": "CKV_AZURE_146/TN/case_01",
+  "rule_id": "CKV_AZURE_146",
+  "category": "TN",
+  "case_number": 1,
+  "scenario": "literal",
+  "scenario_description": "Direct literal declarations establish the baseline.",
+  "objective": "The declared PostgreSQL log_retention parameter is on.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_postgresql_configuration.target",
+  "relative_path": "cases/CKV_AZURE_146/TN/case_01",
+  "hcl_sha256": "7a3c19ec44cb7ec022e988489a4a20293400c9858e03b76df0dbb918e4df34b0",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_postgresql_configuration.target.value",
+      "effective_value": "on"
+    }
+  ],
+  "excel_row": 663,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "CKV_AZURE_143/TP/case_02",
+  "rule_id": "CKV_AZURE_143",
+  "category": "TP",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The default AKS node pool explicitly disables node public IP addresses.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kubernetes_cluster.target",
+  "relative_path": "cases/CKV_AZURE_143/TP/case_02",
+  "hcl_sha256": "fce1bdaabf0ff8fde96e1733b6bebb824347459b77d334a42e8a53ee60e01226",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.default_node_pool[0].enable_node_public_ip",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 660,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [
+    "Cases 1\u20132 use the legacy node-IP attribute; 3\u20135 use the renamed attribute. Each file is an independent schema-era fixture."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

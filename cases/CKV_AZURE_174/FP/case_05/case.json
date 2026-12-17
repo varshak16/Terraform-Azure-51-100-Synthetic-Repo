@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_174/FP/case_05",
+  "rule_id": "CKV_AZURE_174",
+  "category": "FP",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "The explicit public_network_access_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_api_management.target",
+  "relative_path": "cases/CKV_AZURE_174/FP/case_05",
+  "hcl_sha256": "0e6a983bd790f1db267d05f2354b64558124fbbe1865fd53e0c09ba72f658683",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_api_management.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_api_management.target.public_network_access_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 694,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

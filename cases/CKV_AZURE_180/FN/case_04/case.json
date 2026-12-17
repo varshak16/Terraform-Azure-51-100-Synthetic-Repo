@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_180/FN/case_04",
+  "rule_id": "CKV_AZURE_180",
+  "category": "FN",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "The Kusto cluster uses a production SKU with an SLA.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kusto_cluster.target",
+  "relative_path": "cases/CKV_AZURE_180/FN/case_04",
+  "hcl_sha256": "94ed741c2100a72afa3b0d983b0bddb2e3b60cfca8eb82937a225563c7640801",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kusto_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_kusto_cluster.target.sku[0].name",
+      "effective_value": "Dev(No SLA)_Standard_E2a_v4"
+    }
+  ],
+  "excel_row": 701,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

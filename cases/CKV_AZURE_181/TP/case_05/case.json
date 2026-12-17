@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_181/TP/case_05",
+  "rule_id": "CKV_AZURE_181",
+  "category": "TP",
+  "case_number": 5,
+  "scenario": "conditional",
+  "scenario_description": "A known conditional selects the effective control value.",
+  "objective": "The resource declares a managed identity for the fixture's required identity-based integration.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kusto_cluster.target",
+  "relative_path": "cases/CKV_AZURE_181/TP/case_05",
+  "hcl_sha256": "b7e0f349a4bdd73c6ee4d59b2997d71bc0ae7bc89c81c2c9c93c10352d6a2f29",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kusto_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_kusto_cluster.target.sku[0].name",
+      "effective_value": "Standard_D13_v2"
+    }
+  ],
+  "excel_row": 702,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

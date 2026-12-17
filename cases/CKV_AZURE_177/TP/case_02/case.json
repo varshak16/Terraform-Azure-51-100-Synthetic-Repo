@@ -1,0 +1,33 @@
+{
+  "case_id": "CKV_AZURE_177/TP/case_02",
+  "rule_id": "CKV_AZURE_177",
+  "category": "TP",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The VM explicitly enables enable_automatic_updates under the adopted operations recommendation.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_windows_virtual_machine_scale_set.target",
+  "relative_path": "cases/CKV_AZURE_177/TP/case_02",
+  "hcl_sha256": "3a53683f2a9ce2f09cbb4e9db0d00155910cc66563aff95db25704c9e5515b6d",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_windows_virtual_machine_scale_set.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_windows_virtual_machine_scale_set.target.enable_automatic_updates",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 697,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "The enable_automatic_updates attribute targets the AzureRM 3.x schema used by this Checkov rule."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

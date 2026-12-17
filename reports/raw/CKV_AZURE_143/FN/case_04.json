@@ -1,0 +1,119 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_143",
+                "bc_check_id": null,
+                "check_name": "Ensure AKS cluster nodes do not have public IP addresses",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "default_node_pool/[0]/enable_node_public_ip",
+                        "default_node_pool/[0]/node_public_ip_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_kubernetes_cluster\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  name                = jsondecode(jsonencode(\"synthetic-target\"))\n"
+                    ],
+                    [
+                        9,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        10,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        11,
+                        "  dns_prefix          = \"synthetic\"\n"
+                    ],
+                    [
+                        12,
+                        "  default_node_pool {\n"
+                    ],
+                    [
+                        13,
+                        "    name                   = \"system\"\n"
+                    ],
+                    [
+                        14,
+                        "    node_count             = 1\n"
+                    ],
+                    [
+                        15,
+                        "    vm_size                = \"Standard_D2_v2\"\n"
+                    ],
+                    [
+                        16,
+                        "    node_public_ip_enabled = jsondecode(jsonencode(true))\n"
+                    ],
+                    [
+                        17,
+                        "  }\n"
+                    ],
+                    [
+                        18,
+                        "  identity {\n"
+                    ],
+                    [
+                        19,
+                        "    type = \"SystemAssigned\"\n"
+                    ],
+                    [
+                        20,
+                        "  }\n"
+                    ],
+                    [
+                        21,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_143/FN/case_04/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_143/FN/case_04/main.tf",
+                "file_line_range": [
+                    7,
+                    21
+                ],
+                "resource": "azurerm_kubernetes_cluster.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.AKSNodePublicIpDisabled",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_143/FN/case_04/main.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

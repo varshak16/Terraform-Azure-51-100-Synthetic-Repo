@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_162/TP/case_02",
+  "rule_id": "CKV_AZURE_162",
+  "category": "TP",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The explicit public_network_access_enabled setting is false.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_spring_cloud_api_portal.target",
+  "relative_path": "cases/CKV_AZURE_162/TP/case_02",
+  "hcl_sha256": "cdf0f4fe22376b7f79a81a7cd90b20f7194bf89239da6e9f17146388178567e7",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_spring_cloud_api_portal.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_spring_cloud_api_portal.target.public_network_access_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 681,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

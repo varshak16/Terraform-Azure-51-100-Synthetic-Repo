@@ -1,0 +1,152 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AZURE_141",
+                "bc_check_id": null,
+                "check_name": "Ensure AKS local admin account is disabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "local_account_disabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        12,
+                        "resource \"azurerm_kubernetes_cluster\" \"target\" {\n"
+                    ],
+                    [
+                        13,
+                        "  name                = local.probe_01\n"
+                    ],
+                    [
+                        14,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        15,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        16,
+                        "  dns_prefix          = \"synthetic\"\n"
+                    ],
+                    [
+                        17,
+                        "  default_node_pool {\n"
+                    ],
+                    [
+                        18,
+                        "    name       = \"system\"\n"
+                    ],
+                    [
+                        19,
+                        "    node_count = 1\n"
+                    ],
+                    [
+                        20,
+                        "    vm_size    = \"Standard_D2_v2\"\n"
+                    ],
+                    [
+                        21,
+                        "  }\n"
+                    ],
+                    [
+                        22,
+                        "  identity {\n"
+                    ],
+                    [
+                        23,
+                        "    type = \"SystemAssigned\"\n"
+                    ],
+                    [
+                        24,
+                        "  }\n"
+                    ],
+                    [
+                        25,
+                        "  local_account_disabled = local.probe_02\n"
+                    ],
+                    [
+                        26,
+                        "  azure_active_directory_role_based_access_control {\n"
+                    ],
+                    [
+                        27,
+                        "    managed   = true\n"
+                    ],
+                    [
+                        28,
+                        "    tenant_id = \"11111111-1111-1111-1111-111111111111\"\n"
+                    ],
+                    [
+                        29,
+                        "  }\n"
+                    ],
+                    [
+                        30,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_141/TP/case_02/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_141/TP/case_02/main.tf",
+                "file_line_range": [
+                    12,
+                    30
+                ],
+                "resource": "azurerm_kubernetes_cluster.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.AKSLocalAdminDisabled",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_141/TP/case_02/main.tf",
+                "breadcrumbs": {
+                    "name": [
+                        {
+                            "type": "locals",
+                            "name": "probe_01",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_141/TP/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "local_account_disabled": [
+                        {
+                            "type": "locals",
+                            "name": "probe_02",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_141/TP/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

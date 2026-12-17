@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_137/TP/case_02",
+  "rule_id": "CKV_AZURE_137",
+  "category": "TP",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The explicit admin_enabled setting is false.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_137/TP/case_02",
+  "hcl_sha256": "70365e898188bd766b6724b0f788830d4d99a6473b81f9e78bb967ec2955d5f0",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.admin_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 653,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

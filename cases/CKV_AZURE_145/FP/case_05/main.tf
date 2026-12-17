@@ -1,0 +1,21 @@
+# CKV_AZURE_145/FP/case_05
+# Intent: FP; policy ground truth: COMPLIANT.
+# The explicitly declared minimum TLS version is at least TLS 1.2.
+# A singleton for-expression reconstructs the effective value.
+# See case.json and reports for actual results; category is not an observed result.
+
+variable "fixture_storage_key" {
+  type        = string
+  sensitive   = true
+  description = "Unassigned synthetic fixture input; no cloud deployment is performed."
+}
+
+resource "azurerm_windows_function_app_slot" "target" {
+  name            = [for effective in ["synthetic-target"] : effective][0]
+  function_app_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Web/sites/fixture"
+  site_config {
+    minimum_tls_version = [for effective in ["1.2"] : effective][0]
+  }
+  storage_account_name       = "syntheticfixture"
+  storage_account_access_key = var.fixture_storage_key
+}

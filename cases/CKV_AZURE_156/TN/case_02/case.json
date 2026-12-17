@@ -1,0 +1,27 @@
+{
+  "case_id": "CKV_AZURE_156/TN/case_02",
+  "rule_id": "CKV_AZURE_156",
+  "category": "TN",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The declared SQL database auditing policy explicitly enables log monitoring.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_mssql_database_extended_auditing_policy.target",
+  "relative_path": "cases/CKV_AZURE_156/TN/case_02",
+  "hcl_sha256": "346e24fdf2d6456739a3e66a2dcf01f681af26d4c0a69b896d36ac0533f9f635",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_mssql_database_extended_auditing_policy.target.log_monitoring_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 674,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_180/FP/case_05",
+  "rule_id": "CKV_AZURE_180",
+  "category": "FP",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "The Kusto cluster uses a production SKU with an SLA.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kusto_cluster.target",
+  "relative_path": "cases/CKV_AZURE_180/FP/case_05",
+  "hcl_sha256": "c98ff4a3e9b71cfdde247af6b3db1b24c3442fe4a4a69ee82648aeb95d49fb80",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kusto_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_kusto_cluster.target.sku[0].name",
+      "effective_value": "Standard_D13_v2"
+    }
+  ],
+  "excel_row": 701,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

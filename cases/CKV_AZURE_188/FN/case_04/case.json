@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_188/FN/case_04",
+  "rule_id": "CKV_AZURE_188",
+  "category": "FN",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "The App Configuration store uses Standard under the adopted availability recommendation.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_configuration.target",
+  "relative_path": "cases/CKV_AZURE_188/FN/case_04",
+  "hcl_sha256": "9808c4f9a88fdeb713b386f9804827e1eaa6f88357d61a704f07abf9c0f8345e",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_configuration.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_configuration.target.sku",
+      "effective_value": "free"
+    }
+  ],
+  "excel_row": 709,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

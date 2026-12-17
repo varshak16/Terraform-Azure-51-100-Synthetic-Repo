@@ -1,0 +1,164 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AZURE_179",
+                "bc_check_id": null,
+                "check_name": "Ensure VM agent is installed",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "provision_vm_agent"
+                    ]
+                },
+                "code_block": [
+                    [
+                        23,
+                        "resource \"azurerm_windows_virtual_machine\" \"target\" {\n"
+                    ],
+                    [
+                        24,
+                        "  name                = var.probe_01\n"
+                    ],
+                    [
+                        25,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        26,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        27,
+                        "  admin_username      = \"fixtureadmin\"\n"
+                    ],
+                    [
+                        28,
+                        "  os_disk {\n"
+                    ],
+                    [
+                        29,
+                        "    caching              = \"ReadWrite\"\n"
+                    ],
+                    [
+                        30,
+                        "    storage_account_type = \"Standard_LRS\"\n"
+                    ],
+                    [
+                        31,
+                        "  }\n"
+                    ],
+                    [
+                        32,
+                        "  source_image_reference {\n"
+                    ],
+                    [
+                        33,
+                        "    publisher = \"MicrosoftWindowsServer\"\n"
+                    ],
+                    [
+                        34,
+                        "    offer     = \"WindowsServer\"\n"
+                    ],
+                    [
+                        35,
+                        "    sku       = \"2022-datacenter-azure-edition\"\n"
+                    ],
+                    [
+                        36,
+                        "    version   = \"latest\"\n"
+                    ],
+                    [
+                        37,
+                        "  }\n"
+                    ],
+                    [
+                        38,
+                        "  admin_password             = var.fixture_password\n"
+                    ],
+                    [
+                        39,
+                        "  computer_name              = \"syntheticvm\"\n"
+                    ],
+                    [
+                        40,
+                        "  size                       = \"Standard_D2s_v3\"\n"
+                    ],
+                    [
+                        41,
+                        "  network_interface_ids      = [\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Network/networkInterfaces/fixture\"]\n"
+                    ],
+                    [
+                        42,
+                        "  provision_vm_agent         = var.probe_02\n"
+                    ],
+                    [
+                        43,
+                        "  allow_extension_operations = false\n"
+                    ],
+                    [
+                        44,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_179/TP/case_03/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_179/TP/case_03/main.tf",
+                "file_line_range": [
+                    23,
+                    44
+                ],
+                "resource": "azurerm_windows_virtual_machine.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.VMAgentIsInstalled",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_179/TP/case_03/main.tf",
+                "breadcrumbs": {
+                    "name": [
+                        {
+                            "type": "variable",
+                            "name": "probe_01",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_179/TP/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "provision_vm_agent": [
+                        {
+                            "type": "variable",
+                            "name": "probe_02",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_179/TP/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

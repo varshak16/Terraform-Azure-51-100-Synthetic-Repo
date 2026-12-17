@@ -1,0 +1,14 @@
+# CKV_AZURE_153/TN/case_05
+# Intent: TN; policy ground truth: COMPLIANT.
+# HTTP requests are redirected to HTTPS by the explicit https_only setting.
+# A known conditional selects the effective control value.
+# See case.json and reports for actual results; category is not an observed result.
+
+resource "azurerm_linux_web_app_slot" "target" {
+  name           = length(["selected"]) == 1 ? "synthetic-target" : "unselected"
+  app_service_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Web/sites/fixture"
+  site_config {
+
+  }
+  https_only = length(["selected"]) == 1 ? true : false
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_155/TP/case_05",
+  "rule_id": "CKV_AZURE_155",
+  "category": "TP",
+  "case_number": 5,
+  "scenario": "conditional",
+  "scenario_description": "A known conditional selects the effective control value.",
+  "objective": "Remote debugging is explicitly disabled on the legacy App Service slot.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_service_slot.target",
+  "relative_path": "cases/CKV_AZURE_155/TP/case_05",
+  "hcl_sha256": "440b35a755175c20f4689408aca3a2c91ec9c2fd829ec0f57e8eadea3e0eb973",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_service_slot.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_service_slot.target.site_config[0].remote_debugging_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 673,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_151/FP/case_01",
+  "rule_id": "CKV_AZURE_151",
+  "category": "FP",
+  "case_number": 1,
+  "scenario": "merged_object",
+  "scenario_description": "A later object overrides an earlier value through merge().",
+  "objective": "The explicit encryption_at_host_enabled setting is true.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_windows_virtual_machine.target",
+  "relative_path": "cases/CKV_AZURE_151/FP/case_01",
+  "hcl_sha256": "f5e3e94aad8e58193b613f36ce15ebcd78a07698930fecffb2d6ff8d289f56d4",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_windows_virtual_machine.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_windows_virtual_machine.target.encryption_at_host_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 669,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

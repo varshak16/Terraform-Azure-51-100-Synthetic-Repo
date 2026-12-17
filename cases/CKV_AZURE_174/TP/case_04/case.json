@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_174/TP/case_04",
+  "rule_id": "CKV_AZURE_174",
+  "category": "TP",
+  "case_number": 4,
+  "scenario": "map_lookup",
+  "scenario_description": "A map lookup selects the effective control value.",
+  "objective": "The explicit public_network_access_enabled setting is false.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_api_management.target",
+  "relative_path": "cases/CKV_AZURE_174/TP/case_04",
+  "hcl_sha256": "b2b0d2afeeb2d6d015b74596798eca869e0f34630bd11489186ade079531b73e",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_api_management.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_api_management.target.public_network_access_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 694,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

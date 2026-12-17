@@ -1,0 +1,150 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_149",
+                "bc_check_id": null,
+                "check_name": "Ensure that Virtual machine does not enable password authentication",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "disable_password_authentication"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_linux_virtual_machine\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  name                = merge({ effective = null }, { effective = \"synthetic-target\" }).effective\n"
+                    ],
+                    [
+                        9,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        10,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        11,
+                        "  admin_username      = \"fixtureadmin\"\n"
+                    ],
+                    [
+                        12,
+                        "  os_disk {\n"
+                    ],
+                    [
+                        13,
+                        "    caching              = \"ReadWrite\"\n"
+                    ],
+                    [
+                        14,
+                        "    storage_account_type = \"Standard_LRS\"\n"
+                    ],
+                    [
+                        15,
+                        "  }\n"
+                    ],
+                    [
+                        16,
+                        "  source_image_reference {\n"
+                    ],
+                    [
+                        17,
+                        "    publisher = \"Canonical\"\n"
+                    ],
+                    [
+                        18,
+                        "    offer     = \"0001-com-ubuntu-server-jammy\"\n"
+                    ],
+                    [
+                        19,
+                        "    sku       = \"22_04-lts\"\n"
+                    ],
+                    [
+                        20,
+                        "    version   = \"latest\"\n"
+                    ],
+                    [
+                        21,
+                        "  }\n"
+                    ],
+                    [
+                        22,
+                        "  disable_password_authentication = merge({ effective = false }, { effective = true }).effective\n"
+                    ],
+                    [
+                        23,
+                        "  admin_ssh_key {\n"
+                    ],
+                    [
+                        24,
+                        "    username   = \"fixtureadmin\"\n"
+                    ],
+                    [
+                        25,
+                        "    public_key = \"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQD3Uzcp1zO9S0MFWDbD6dYtKwjNCZcOfBHyV6r0eDuZIG/qHTYhwNngeZeSqZCWOQ7lkWA9yNzCwr7ZMaYgBVAKNVCNGsXILiTO2xSoJoMUHjPSIhqorn2uN24TVFPicGIY96jEfub8FC54AdR1LaQSqvxSQn7Vuzc6/261a9qTcafU/nKRdjKxuonjNZdEL30G+kmZkisOVLrUSo10dOL1qp0E14Fj0v+khZh0lL6bphRprap4fvsGXiD13EbuAHwpqBaolih7KJV5raHI16NZ5+5mGvgMpAsGWhGmRpMrCnjXOo1PuC4oZNoL4t5iREWqt0cykpGMRdp08rvNq7V7 synthetic-fixture-only\"\n"
+                    ],
+                    [
+                        26,
+                        "  }\n"
+                    ],
+                    [
+                        27,
+                        "  size                  = \"Standard_D2s_v3\"\n"
+                    ],
+                    [
+                        28,
+                        "  network_interface_ids = [\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Network/networkInterfaces/fixture\"]\n"
+                    ],
+                    [
+                        29,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_149/FP/case_01/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_149/FP/case_01/main.tf",
+                "file_line_range": [
+                    7,
+                    29
+                ],
+                "resource": "azurerm_linux_virtual_machine.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.VMDisablePasswordAuthentication",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_149/FP/case_01/main.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

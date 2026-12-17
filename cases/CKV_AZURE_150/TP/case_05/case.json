@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_150/TP/case_05",
+  "rule_id": "CKV_AZURE_150",
+  "category": "TP",
+  "case_number": 5,
+  "scenario": "conditional",
+  "scenario_description": "A known conditional selects the effective control value.",
+  "objective": "The ML cluster can scale to zero under the adopted cost recommendation.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_machine_learning_compute_cluster.target",
+  "relative_path": "cases/CKV_AZURE_150/TP/case_05",
+  "hcl_sha256": "020bc10ac3f3bb333d7f9d378349d614691003b521cde105dde9311a8a766226",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_machine_learning_compute_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_machine_learning_compute_cluster.target.scale_settings[0].min_node_count",
+      "effective_value": 5
+    }
+  ],
+  "excel_row": 668,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

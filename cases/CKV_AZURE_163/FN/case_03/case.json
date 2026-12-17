@@ -1,0 +1,35 @@
+{
+  "case_id": "CKV_AZURE_163/FN/case_03",
+  "rule_id": "CKV_AZURE_163",
+  "category": "FN",
+  "case_number": 3,
+  "scenario": "try_fallback",
+  "scenario_description": "try() falls back after indexing an empty tuple.",
+  "objective": "The declared subscription enables container-registry vulnerability assessment through Defender CSPM.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_163/FN/case_03",
+  "hcl_sha256": "746c2a190b30ca4dfdccdde9fe171d10f53cb676f700370bd6cbf99f80c8cde4",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_security_center_subscription_pricing.defender.tier",
+      "effective_value": "Free"
+    }
+  ],
+  "excel_row": 682,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "Closed fixture scope: no alternative scanning integration is declared. Registry SKU alone does not establish scanning. The local check only inspects SKU, so disagreement is measured against this explicitly adopted scanning policy."
+  ],
+  "schema_references": [
+    "https://registry.terraform.io/providers/hashicorp/azurerm/4.66.0/docs/resources/security_center_subscription_pricing"
+  ],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

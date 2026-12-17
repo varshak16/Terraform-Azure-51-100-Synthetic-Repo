@@ -1,0 +1,33 @@
+{
+  "case_id": "CKV_AZURE_165/TN/case_03",
+  "rule_id": "CKV_AZURE_165",
+  "category": "TN",
+  "case_number": 3,
+  "scenario": "variable_default",
+  "scenario_description": "Typed input variables supply explicit defaults.",
+  "objective": "A Premium registry serving eastus and westus2 has a westus2 replica.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_165/TN/case_03",
+  "hcl_sha256": "eb23f08c75be89fccf42cc2e29cbc4b9c56b29f78bd8ae5675f00b7608dc7179",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.georeplications[0].location",
+      "effective_value": "westus2"
+    }
+  ],
+  "excel_row": 684,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "The fixture explicitly assumes workloads require both eastus and westus2; this is a resilience recommendation, not evidence of attacker access."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

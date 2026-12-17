@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_138/FP/case_03",
+  "rule_id": "CKV_AZURE_138",
+  "category": "FP",
+  "case_number": 3,
+  "scenario": "try_fallback",
+  "scenario_description": "try() falls back after indexing an empty tuple.",
+  "objective": "The explicit anonymous_pull_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_138/FP/case_03",
+  "hcl_sha256": "8ef1b8b446b922dc7bd19f8f1d2d2ef1d3651f88952000168a32237b2a6dde3a",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.anonymous_pull_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 654,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

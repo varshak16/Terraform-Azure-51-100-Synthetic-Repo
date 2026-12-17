@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_155/FP/case_01",
+  "rule_id": "CKV_AZURE_155",
+  "category": "FP",
+  "case_number": 1,
+  "scenario": "merged_object",
+  "scenario_description": "A later object overrides an earlier value through merge().",
+  "objective": "Remote debugging is explicitly disabled on the legacy App Service slot.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_service_slot.target",
+  "relative_path": "cases/CKV_AZURE_155/FP/case_01",
+  "hcl_sha256": "01f234f3499645b18e8b8ae460437c47ee027a5e67c5e7c700eabe21f577a5d0",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_service_slot.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_service_slot.target.site_config[0].remote_debugging_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 673,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

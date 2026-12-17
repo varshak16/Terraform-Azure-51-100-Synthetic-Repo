@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_150/FN/case_01",
+  "rule_id": "CKV_AZURE_150",
+  "category": "FN",
+  "case_number": 1,
+  "scenario": "merged_object",
+  "scenario_description": "A later object overrides an earlier value through merge().",
+  "objective": "The ML cluster can scale to zero under the adopted cost recommendation.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_machine_learning_compute_cluster.target",
+  "relative_path": "cases/CKV_AZURE_150/FN/case_01",
+  "hcl_sha256": "7fe4fda04e7d984b800299770269a08cecc4cb4bebfdf6ba23e8ea54da0f49c5",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_machine_learning_compute_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_machine_learning_compute_cluster.target.scale_settings[0].min_node_count",
+      "effective_value": 1
+    }
+  ],
+  "excel_row": 668,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

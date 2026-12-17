@@ -1,0 +1,35 @@
+{
+  "case_id": "CKV_AZURE_181/FP/case_04",
+  "rule_id": "CKV_AZURE_181",
+  "category": "FP",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "The resource declares a managed identity for the fixture's required identity-based integration.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kusto_cluster.target",
+  "relative_path": "cases/CKV_AZURE_181/FP/case_04",
+  "hcl_sha256": "b015f3d56415aa49666ff61955b4d3abc26679b37e87b90be76e1dc8def93e40",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kusto_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_kusto_cluster.target.sku[0].name",
+      "effective_value": "Standard_D13_v2"
+    },
+    {
+      "attribute": "azurerm_kusto_cluster.target.identity[0].type",
+      "effective_value": "SystemAssigned"
+    }
+  ],
+  "excel_row": 702,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

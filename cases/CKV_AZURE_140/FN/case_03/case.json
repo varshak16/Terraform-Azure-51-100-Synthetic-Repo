@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_140/FN/case_03",
+  "rule_id": "CKV_AZURE_140",
+  "category": "FN",
+  "case_number": 3,
+  "scenario": "try_fallback",
+  "scenario_description": "try() falls back after indexing an empty tuple.",
+  "objective": "The explicit local_authentication_disabled setting is true.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_cosmosdb_account.target",
+  "relative_path": "cases/CKV_AZURE_140/FN/case_03",
+  "hcl_sha256": "70725c5492f414d8348673537d856709d57f574c2a03ed6090a8423bbbbd7162",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_cosmosdb_account.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_cosmosdb_account.target.local_authentication_disabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 657,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

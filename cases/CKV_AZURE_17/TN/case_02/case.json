@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_17/TN/case_02",
+  "rule_id": "CKV_AZURE_17",
+  "category": "TN",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The client-certificate flag is enabled for a workload requiring client certificates.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_linux_web_app.target",
+  "relative_path": "cases/CKV_AZURE_17/TN/case_02",
+  "hcl_sha256": "e1fca4ca1f2a3978b3cabc9303cd837c30c7a5501f702dc835a397013c213f01",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_linux_web_app.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_linux_web_app.target.client_certificate_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 689,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

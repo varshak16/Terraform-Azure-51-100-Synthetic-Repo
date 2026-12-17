@@ -1,0 +1,51 @@
+order,rule_id,excel_row,rule_name,status,checkov_source
+51,CKV_AZURE_132,648,Ensure cosmosdb does not allow privileged escalation by restricting management plane changes,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/CosmosDBDisableAccessKeyWrite.py
+52,CKV_AZURE_134,650,Ensure that Cognitive Services accounts disable public network access,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/CognitiveServicesDisablesPublicNetwork.py
+53,CKV_AZURE_137,653,Ensure ACR admin account is disabled,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/ACRAdminAccountDisabled.py
+54,CKV_AZURE_138,654,Ensures that ACR disables anonymous pulling of images,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/ACRAnonymousPullDisabled.py
+55,CKV_AZURE_139,655,Ensure ACR set to disable public networking,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/ACRPublicNetworkAccessDisabled.py
+56,CKV_AZURE_14,656,Ensure web app redirects all HTTP traffic to HTTPS in Azure App Service,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/AppServiceHTTPSOnly.py
+57,CKV_AZURE_140,657,Ensure that Local Authentication is disabled on CosmosDB,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/CosmosDBLocalAuthDisabled.py
+58,CKV_AZURE_141,658,Ensure AKS local admin account is disabled,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/AKSLocalAdminDisabled.py
+59,CKV_AZURE_142,659,Ensure Machine Learning Compute Cluster Local Authentication is disabled,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/MLCCLADisabled.py
+60,CKV_AZURE_143,660,Ensure AKS cluster nodes do not have public IP addresses,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/AKSNodePublicIpDisabled.py
+61,CKV_AZURE_145,662,Ensure Function app is using the latest version of TLS encryption,RECOMMENDATION,terraform/checks/resource/azure/FunctionAppMinTLSVersion.py
+62,CKV_AZURE_146,663,Ensure server parameter 'log_retention' is set to 'ON' for PostgreSQL Database Server,RECOMMENDATION,terraform/checks/resource/azure/PostgreSQLServerLogRetentionEnabled.py
+63,CKV_AZURE_147,664,Ensure PostgreSQL is using the latest version of TLS encryption,RECOMMENDATION,terraform/checks/resource/azure/PostgreSQLMinTLSVersion.py
+64,CKV_AZURE_148,665,Ensure Redis Cache is using the latest version of TLS encryption,RECOMMENDATION,terraform/checks/resource/azure/RedisCacheMinTLSVersion.py
+65,CKV_AZURE_149,666,Ensure that Virtual machine does not enable password authentication,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/VMDisablePasswordAuthentication.py
+66,CKV_AZURE_15,667,Ensure web app is using the latest version of TLS encryption,RECOMMENDATION,terraform/checks/resource/azure/AppServiceMinTLSVersion.py
+67,CKV_AZURE_150,668,Ensure Machine Learning Compute Cluster Minimum Nodes Set To 0,RECOMMENDATION,terraform/checks/resource/azure/MLComputeClusterMinNodes.py
+68,CKV_AZURE_151,669,Ensure Windows VM enables encryption,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/WinVMEncryptionAtHost.py
+69,CKV_AZURE_152,670,Ensure Client Certificates are enforced for API management,RECOMMENDATION,terraform/checks/resource/azure/APIManagementCertsEnforced.py
+70,CKV_AZURE_153,671,Ensure web app redirects all HTTP traffic to HTTPS in Azure App Service Slot,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/AppServiceSlotHTTPSOnly.py
+71,CKV_AZURE_154,672,Ensure the App service slot is using the latest version of TLS encryption,RECOMMENDATION,terraform/checks/resource/azure/AppServiceSlotMinTLS.py
+72,CKV_AZURE_155,673,Ensure debugging is disabled for the App service slot,RECOMMENDATION,terraform/checks/resource/azure/AppServiceSlotDebugDisabled.py
+73,CKV_AZURE_156,674,Ensure default Auditing policy for a SQL Server is configured to capture and retain the activity logs,RECOMMENDATION,terraform/checks/resource/azure/MSSQLServerAuditPolicyLogMonitor.py
+74,CKV_AZURE_157,675,Ensure that Synapse workspace has data_exfiltration_protection_enabled,RECOMMENDATION,terraform/checks/resource/azure/SynapseWorkspaceEnablesDataExfilProtection.py
+75,CKV_AZURE_158,676,Ensure Databricks Workspace data plane to control plane communication happens over private link,RECOMMENDATION,terraform/checks/resource/azure/DatabricksWorkspaceIsNotPublic.py
+76,CKV_AZURE_160,679,Ensure that HTTP (port 80) access is restricted from the internet,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/NSGRuleHTTPAccessRestricted.py
+77,CKV_AZURE_161,680,Ensures Spring Cloud API Portal is enabled on for HTTPS,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/SpringCloudAPIPortalHTTPSOnly.py
+78,CKV_AZURE_162,681,Ensures Spring Cloud API Portal Public Access Is Disabled,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/SpringCloudAPIPortalPublicAccessIsDisabled.py
+79,CKV_AZURE_163,682,Enable vulnerability scanning for container images.,RECOMMENDATION,terraform/checks/resource/azure/ACRContainerScanEnabled.py
+80,CKV_AZURE_165,684,Ensure geo-replicated container registries to match multi-region container deployments.,RECOMMENDATION,terraform/checks/resource/azure/ACRGeoreplicated.py
+81,CKV_AZURE_166,685,"Ensure container image quarantine, scan, and mark images verified",RECOMMENDATION,terraform/checks/resource/azure/ACREnableImageQuarantine.py
+82,CKV_AZURE_167,686,Ensure a retention policy is set to cleanup untagged manifests.,RECOMMENDATION,terraform/checks/resource/azure/ACREnableRetentionPolicy.py
+83,CKV_AZURE_17,689,Ensure the web app has 'Client Certificates (Incoming client certificates)' set,RECOMMENDATION,terraform/checks/resource/azure/AppServiceClientCertificate.py
+84,CKV_AZURE_170,690,Ensure that AKS use the Paid Sku for its SLA,RECOMMENDATION,terraform/checks/resource/azure/AKSIsPaidSku.py
+85,CKV_AZURE_171,691,Ensure AKS cluster upgrade channel is chosen,RECOMMENDATION,terraform/checks/resource/azure/AKSUpgradeChannel.py
+86,CKV_AZURE_172,692,Ensure autorotation of Secrets Store CSI Driver secrets for AKS clusters,RECOMMENDATION,terraform/checks/resource/azure/AKSSecretStoreRotation.py
+87,CKV_AZURE_174,694,Ensure API management public access is disabled,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/APIManagementPublicAccess.py
+88,CKV_AZURE_176,696,Ensure Web PubSub uses managed identities to access Azure resources,RECOMMENDATION,terraform/checks/resource/azure/PubsubSpecifyIdentity.py
+89,CKV_AZURE_177,697,Ensure Windows VM enables automatic updates,RECOMMENDATION,terraform/checks/resource/azure/WinVMAutomaticUpdates.py
+90,CKV_AZURE_178,698,Ensure linux VM enables SSH with keys for secure communication,RECOMMENDATION,terraform/checks/resource/azure/LinuxVMUsesSSH.py
+91,CKV_AZURE_179,699,Ensure VM agent is installed,RECOMMENDATION,terraform/checks/resource/azure/VMAgentIsInstalled.py
+92,CKV_AZURE_180,701,Ensure that data explorer uses Sku with an SLA,RECOMMENDATION,terraform/checks/resource/azure/DataExplorerSKUHasSLA.py
+93,CKV_AZURE_181,702,Ensure that data explorer/Kusto uses managed identities to access Azure resources securely.,RECOMMENDATION,terraform/checks/resource/azure/DataExplorerServiceIdentity.py
+94,CKV_AZURE_184,705,Ensure 'local_auth_enabled' is set to 'False',ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/AppConfigLocalAuth.py
+95,CKV_AZURE_185,706,Ensure 'Public Access' is not Enabled for App configuration,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/AppConfigPublicAccess.py
+96,CKV_AZURE_186,707,Ensure App configuration encryption block is set.,RECOMMENDATION,terraform/checks/resource/azure/AppConfigEncryption.py
+97,CKV_AZURE_187,708,Ensure App configuration purge protection is enabled,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/AppConfigPurgeProtection.py
+98,CKV_AZURE_188,709,Ensure App configuration Sku is standard,RECOMMENDATION,terraform/checks/resource/azure/AppConfigSku.py
+99,CKV_AZURE_189,710,Ensure that Azure Key Vault disables public network access,ACCEPTED WITH MODIFICATION,terraform/checks/resource/azure/KeyVaultDisablesPublicNetworkAccess.py
+100,CKV_AZURE_19,711,Ensure that standard pricing tier is selected,RECOMMENDATION,terraform/checks/resource/azure/SecurityCenterStandardPricing.py

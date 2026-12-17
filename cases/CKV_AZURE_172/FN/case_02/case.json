@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_172/FN/case_02",
+  "rule_id": "CKV_AZURE_172",
+  "category": "FN",
+  "case_number": 2,
+  "scenario": "coalesce_or_concat",
+  "scenario_description": "A null scalar fallback or list concatenation preserves the effective value.",
+  "objective": "The configured AKS Key Vault CSI secrets provider enables automatic secret rotation.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kubernetes_cluster.target",
+  "relative_path": "cases/CKV_AZURE_172/FN/case_02",
+  "hcl_sha256": "5582b19ceed64c8de71b1750144c8a01cba1648aeaf43e62cd4a97271dd3e6e4",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.key_vault_secrets_provider[0].secret_rotation_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 692,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

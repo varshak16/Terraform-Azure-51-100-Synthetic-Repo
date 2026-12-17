@@ -1,0 +1,30 @@
+{
+  "rules": 50,
+  "cases": 1000,
+  "cases_per_rule_per_category": 5,
+  "category_counts": {
+    "TP": 250,
+    "TN": 250,
+    "FP": 250,
+    "FN": 250
+  },
+  "result_count": 1000,
+  "raw_report_count": 1000,
+  "broken_links": [],
+  "first_rule": "CKV_AZURE_132",
+  "last_rule": "CKV_AZURE_19",
+  "observed_classifications": {
+    "TP": 428,
+    "TN": 364,
+    "FP": 125,
+    "FN": 62,
+    "UNCLASSIFIED": 21
+  },
+  "scanner_results": {
+    "FAILED": 553,
+    "PASSED": 426,
+    "NOT_EVALUATED_OR_UNKNOWN": 20,
+    "CHECK_ERROR": 1
+  },
+  "status": "PASSED"
+}

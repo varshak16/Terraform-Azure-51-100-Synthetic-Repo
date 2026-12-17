@@ -1,0 +1,30 @@
+{
+  "status": "PASSED",
+  "scope": "Workbook bytes, all Checkov package source files, and existing synthetic repository files; Git metadata, Python bytecode caches, and Finder metadata excluded.",
+  "inputs": {
+    "checkov_source": {
+      "root": "/Users/varshakawade/IAC/checkov/checkov",
+      "files_verified": 2763,
+      "unchanged": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "tree_sha256": "a2cbd20208038dd1a92eceac69ffab408a46f016dca8481fcde695e7ffaa6380"
+    },
+    "existing_synthetic_repository": {
+      "root": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-Synthetic-Repo",
+      "files_verified": 1160,
+      "unchanged": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "tree_sha256": "e5ded8368f884c79dc22088e134300fb520df743d1a46dd4b25954f806a0a040"
+    },
+    "workbook": {
+      "path": "/Users/varshakawade/IAC/IACProdTesting/Moole_IAC_Rules_Consolidated.xlsx",
+      "unchanged": true,
+      "before_sha256": "2df325345d97bc06c0431b6851115f1b95e81c00ce0d0e2aec7d1a5cc8c22bd2",
+      "after_sha256": "2df325345d97bc06c0431b6851115f1b95e81c00ce0d0e2aec7d1a5cc8c22bd2"
+    }
+  }
+}

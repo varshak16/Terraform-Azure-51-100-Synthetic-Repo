@@ -1,0 +1,112 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_184",
+                "bc_check_id": null,
+                "check_name": "Ensure 'local_auth_enabled' is set to 'False'",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "local_auth_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        13,
+                        "resource \"azurerm_app_configuration\" \"target\" {\n"
+                    ],
+                    [
+                        14,
+                        "  name                = local.probe_01\n"
+                    ],
+                    [
+                        15,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        16,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        17,
+                        "  sku                 = local.probe_02\n"
+                    ],
+                    [
+                        18,
+                        "  local_auth_enabled  = local.probe_03\n"
+                    ],
+                    [
+                        19,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_184/TN/case_02/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_184/TN/case_02/main.tf",
+                "file_line_range": [
+                    13,
+                    19
+                ],
+                "resource": "azurerm_app_configuration.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.AppConfigLocalAuth",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_184/TN/case_02/main.tf",
+                "breadcrumbs": {
+                    "name": [
+                        {
+                            "type": "locals",
+                            "name": "probe_01",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_184/TN/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "sku": [
+                        {
+                            "type": "locals",
+                            "name": "probe_02",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_184/TN/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "local_auth_enabled": [
+                        {
+                            "type": "locals",
+                            "name": "probe_03",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_184/TN/case_02/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

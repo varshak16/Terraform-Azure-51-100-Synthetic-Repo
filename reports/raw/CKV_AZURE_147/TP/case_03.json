@@ -1,0 +1,124 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AZURE_147",
+                "bc_check_id": null,
+                "check_name": "Ensure PostgreSQL is using the latest version of TLS encryption",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "ssl_minimal_tls_version_enforced"
+                    ]
+                },
+                "code_block": [
+                    [
+                        23,
+                        "resource \"azurerm_postgresql_server\" \"target\" {\n"
+                    ],
+                    [
+                        24,
+                        "  name                             = var.probe_01\n"
+                    ],
+                    [
+                        25,
+                        "  resource_group_name              = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        26,
+                        "  location                         = \"eastus\"\n"
+                    ],
+                    [
+                        27,
+                        "  sku_name                         = \"GP_Gen5_2\"\n"
+                    ],
+                    [
+                        28,
+                        "  version                          = \"11\"\n"
+                    ],
+                    [
+                        29,
+                        "  storage_mb                       = 5120\n"
+                    ],
+                    [
+                        30,
+                        "  administrator_login              = \"fixtureadmin\"\n"
+                    ],
+                    [
+                        31,
+                        "  administrator_login_password     = var.fixture_password\n"
+                    ],
+                    [
+                        32,
+                        "  ssl_enforcement_enabled          = true\n"
+                    ],
+                    [
+                        33,
+                        "  ssl_minimal_tls_version_enforced = var.probe_02\n"
+                    ],
+                    [
+                        34,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_147/TP/case_03/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_147/TP/case_03/main.tf",
+                "file_line_range": [
+                    23,
+                    34
+                ],
+                "resource": "azurerm_postgresql_server.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.PostgreSQLMinTLSVersion",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_147/TP/case_03/main.tf",
+                "breadcrumbs": {
+                    "name": [
+                        {
+                            "type": "variable",
+                            "name": "probe_01",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_147/TP/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "ssl_minimal_tls_version_enforced": [
+                        {
+                            "type": "variable",
+                            "name": "probe_02",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_147/TP/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

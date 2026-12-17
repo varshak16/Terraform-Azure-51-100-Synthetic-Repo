@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_153/FP/case_04",
+  "rule_id": "CKV_AZURE_153",
+  "category": "FP",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "HTTP requests are redirected to HTTPS by the explicit https_only setting.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_service_slot.target",
+  "relative_path": "cases/CKV_AZURE_153/FP/case_04",
+  "hcl_sha256": "b9c302c1934bbd08fd9480081851a6c8a8b238bdda5ec32a7e58044268edc42d",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_service_slot.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_service_slot.target.https_only",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 671,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

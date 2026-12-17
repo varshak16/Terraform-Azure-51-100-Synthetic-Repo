@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_145/TP/case_01",
+  "rule_id": "CKV_AZURE_145",
+  "category": "TP",
+  "case_number": 1,
+  "scenario": "literal",
+  "scenario_description": "Direct literal declarations establish the baseline.",
+  "objective": "The explicitly declared minimum TLS version is at least TLS 1.2.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_function_app.target",
+  "relative_path": "cases/CKV_AZURE_145/TP/case_01",
+  "hcl_sha256": "064762c4f762f2aaf90c333fae8350b3f0aa2e7ec466aab7041c16e4acc68b27",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_function_app.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_function_app.target.site_config[0].min_tls_version",
+      "effective_value": "1.0"
+    }
+  ],
+  "excel_row": 662,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

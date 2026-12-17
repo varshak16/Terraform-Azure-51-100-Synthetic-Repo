@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_132/FP/case_02",
+  "rule_id": "CKV_AZURE_132",
+  "category": "FP",
+  "case_number": 2,
+  "scenario": "coalesce_or_concat",
+  "scenario_description": "A null scalar fallback or list concatenation preserves the effective value.",
+  "objective": "The explicit access_key_metadata_writes_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_cosmosdb_account.target",
+  "relative_path": "cases/CKV_AZURE_132/FP/case_02",
+  "hcl_sha256": "b5df96cd9272223c8b770f57e1e61c825e949eea2e88b3146a3d4dd239c22269",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_cosmosdb_account.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_cosmosdb_account.target.access_key_metadata_writes_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 648,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

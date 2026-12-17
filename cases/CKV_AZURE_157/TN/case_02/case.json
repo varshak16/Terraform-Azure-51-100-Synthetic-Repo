@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_157/TN/case_02",
+  "rule_id": "CKV_AZURE_157",
+  "category": "TN",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The explicit data_exfiltration_protection_enabled setting is true.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_synapse_workspace.target",
+  "relative_path": "cases/CKV_AZURE_157/TN/case_02",
+  "hcl_sha256": "5e0ea49b289d8e9cb9cd6ccf6d7802d77d97a64528c4ec5ab65194ede4802394",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_synapse_workspace.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_synapse_workspace.target.data_exfiltration_protection_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 675,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

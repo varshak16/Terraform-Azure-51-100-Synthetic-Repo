@@ -1,0 +1,102 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AZURE_145",
+                "bc_check_id": null,
+                "check_name": "Ensure Function app is using the latest version of TLS encryption",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "site_config/[0]/minimum_tls_version"
+                    ]
+                },
+                "code_block": [
+                    [
+                        13,
+                        "resource \"azurerm_linux_function_app\" \"target\" {\n"
+                    ],
+                    [
+                        14,
+                        "  name                = coalesce(null, \"synthetic-target\")\n"
+                    ],
+                    [
+                        15,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        16,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        17,
+                        "  service_plan_id     = \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Web/serverfarms/fixture\"\n"
+                    ],
+                    [
+                        18,
+                        "  site_config {\n"
+                    ],
+                    [
+                        19,
+                        "    minimum_tls_version = coalesce(null, \"1.1\")\n"
+                    ],
+                    [
+                        20,
+                        "  }\n"
+                    ],
+                    [
+                        21,
+                        "  storage_account_name       = \"syntheticfixture\"\n"
+                    ],
+                    [
+                        22,
+                        "  storage_account_access_key = var.fixture_storage_key\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_145/FN/case_02/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_145/FN/case_02/main.tf",
+                "file_line_range": [
+                    13,
+                    23
+                ],
+                "resource": "azurerm_linux_function_app.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.FunctionAppMinTLSVersion",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_145/FN/case_02/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

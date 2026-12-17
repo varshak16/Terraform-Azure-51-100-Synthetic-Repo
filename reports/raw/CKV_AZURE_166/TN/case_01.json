@@ -1,0 +1,86 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_166",
+                "bc_check_id": null,
+                "check_name": "Ensure container image quarantine, scan, and mark images verified",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "quarantine_policy_enabled"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_container_registry\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  resource_group_name       = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        9,
+                        "  location                  = \"eastus\"\n"
+                    ],
+                    [
+                        10,
+                        "  name                      = \"syntheticregistry\"\n"
+                    ],
+                    [
+                        11,
+                        "  sku                       = \"Premium\"\n"
+                    ],
+                    [
+                        12,
+                        "  quarantine_policy_enabled = true\n"
+                    ],
+                    [
+                        13,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_166/TN/case_01/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_166/TN/case_01/main.tf",
+                "file_line_range": [
+                    7,
+                    13
+                ],
+                "resource": "azurerm_container_registry.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.ACREnableImageQuarantine",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_166/TN/case_01/main.tf"
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

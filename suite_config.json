@@ -1,0 +1,13 @@
+{
+  "rule_count": 50,
+  "selection_start": 51,
+  "selection_end": 100,
+  "cases_per_category": 5,
+  "categories": [
+    "TP",
+    "TN",
+    "FP",
+    "FN"
+  ],
+  "max_repository_lines": null
+}

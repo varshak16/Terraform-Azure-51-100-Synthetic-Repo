@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_161/TP/case_03",
+  "rule_id": "CKV_AZURE_161",
+  "category": "TP",
+  "case_number": 3,
+  "scenario": "variable_default",
+  "scenario_description": "Typed input variables supply explicit defaults.",
+  "objective": "The explicit https_only_enabled setting is true.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_spring_cloud_api_portal.target",
+  "relative_path": "cases/CKV_AZURE_161/TP/case_03",
+  "hcl_sha256": "3a3ceaba55bf89d0183b99293f8caa33738c49eb8e4dcc29c4adec6afc3a0b7a",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_spring_cloud_api_portal.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_spring_cloud_api_portal.target.https_only_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 680,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

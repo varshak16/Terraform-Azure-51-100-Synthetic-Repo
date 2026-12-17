@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_139/FP/case_04",
+  "rule_id": "CKV_AZURE_139",
+  "category": "FP",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "The explicit public_network_access_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_139/FP/case_04",
+  "hcl_sha256": "7a98b4471934a0be5b9c9552c92b0c0447da5b95e8fc232173ba151a59c47ff7",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.public_network_access_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 655,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

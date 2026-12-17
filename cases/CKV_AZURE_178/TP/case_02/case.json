@@ -1,0 +1,33 @@
+{
+  "case_id": "CKV_AZURE_178/TP/case_02",
+  "rule_id": "CKV_AZURE_178",
+  "category": "TP",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The fixture's static-SSH-key policy requires an explicitly provisioned valid public key.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_linux_virtual_machine_scale_set.target",
+  "relative_path": "cases/CKV_AZURE_178/TP/case_02",
+  "hcl_sha256": "3632d0acf04d51850c5d3cb1a7c134fb75a8506a9f1ba122b81b4b73a8581583",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_linux_virtual_machine_scale_set.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_linux_virtual_machine_scale_set.target.disable_password_authentication",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 698,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "No Entra SSH or other alternative authentication is declared. Only a generated public key is stored; its private key is discarded."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

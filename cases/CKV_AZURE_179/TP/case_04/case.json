@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_179/TP/case_04",
+  "rule_id": "CKV_AZURE_179",
+  "category": "TP",
+  "case_number": 4,
+  "scenario": "map_lookup",
+  "scenario_description": "A map lookup selects the effective control value.",
+  "objective": "The VM explicitly enables provision_vm_agent under the adopted operations recommendation.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_linux_virtual_machine_scale_set.target",
+  "relative_path": "cases/CKV_AZURE_179/TP/case_04",
+  "hcl_sha256": "5bd2c6cbb50ca8619cac9b98eb44ff1a8ca234f08afa1f4d087704c4c4e714c3",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_linux_virtual_machine_scale_set.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_linux_virtual_machine_scale_set.target.provision_vm_agent",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 699,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

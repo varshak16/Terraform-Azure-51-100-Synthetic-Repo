@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_153/FP/case_02",
+  "rule_id": "CKV_AZURE_153",
+  "category": "FP",
+  "case_number": 2,
+  "scenario": "coalesce_or_concat",
+  "scenario_description": "A null scalar fallback or list concatenation preserves the effective value.",
+  "objective": "HTTP requests are redirected to HTTPS by the explicit https_only setting.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_linux_web_app_slot.target",
+  "relative_path": "cases/CKV_AZURE_153/FP/case_02",
+  "hcl_sha256": "f8ec7e252409b239e050cb95da4161fbcbf73dab327f4dd294bbf866d0e24277",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_linux_web_app_slot.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_linux_web_app_slot.target.https_only",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 671,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

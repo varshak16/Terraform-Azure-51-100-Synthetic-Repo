@@ -1,0 +1,29 @@
+{
+  "case_id": "CKV_AZURE_165/FN/case_05",
+  "rule_id": "CKV_AZURE_165",
+  "category": "FN",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "A Premium registry serving eastus and westus2 has a westus2 replica.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_165/FN/case_05",
+  "hcl_sha256": "1f3c5c9f05442664a9da6c82476c2b1289ee9e9c254b635becad9029d7afbea4",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    }
+  ],
+  "excel_row": 684,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "The fixture explicitly assumes workloads require both eastus and westus2; this is a resilience recommendation, not evidence of attacker access."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,15 @@
+# CKV_AZURE_15/FP/case_05
+# Intent: FP; policy ground truth: COMPLIANT.
+# The explicitly declared minimum TLS version is at least TLS 1.2.
+# A singleton for-expression reconstructs the effective value.
+# See case.json and reports for actual results; category is not an observed result.
+
+resource "azurerm_linux_web_app" "target" {
+  name                = [for effective in ["synthetic-target"] : effective][0]
+  resource_group_name = "synthetic-rg"
+  location            = "eastus"
+  service_plan_id     = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Web/serverfarms/fixture"
+  site_config {
+    minimum_tls_version = [for effective in ["1.2"] : effective][0]
+  }
+}

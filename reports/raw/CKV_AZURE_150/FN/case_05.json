@@ -1,0 +1,106 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AZURE_150",
+                "bc_check_id": null,
+                "check_name": "Ensure Machine Learning Compute Cluster Minimum Nodes Set To 0",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "scale_settings/[0]/min_node_count"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_machine_learning_compute_cluster\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  name                          = [for effective in [\"synthetic-target\"] : effective][0]\n"
+                    ],
+                    [
+                        9,
+                        "  location                      = \"eastus\"\n"
+                    ],
+                    [
+                        10,
+                        "  machine_learning_workspace_id = \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.MachineLearningServices/workspaces/fixture\"\n"
+                    ],
+                    [
+                        11,
+                        "  vm_priority                   = \"Dedicated\"\n"
+                    ],
+                    [
+                        12,
+                        "  vm_size                       = \"STANDARD_DS2_V2\"\n"
+                    ],
+                    [
+                        13,
+                        "  scale_settings {\n"
+                    ],
+                    [
+                        14,
+                        "    min_node_count                       = [for effective in [5] : effective][0]\n"
+                    ],
+                    [
+                        15,
+                        "    max_node_count                       = 10\n"
+                    ],
+                    [
+                        16,
+                        "    scale_down_nodes_after_idle_duration = \"PT30M\"\n"
+                    ],
+                    [
+                        17,
+                        "  }\n"
+                    ],
+                    [
+                        18,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_150/FN/case_05/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_150/FN/case_05/main.tf",
+                "file_line_range": [
+                    7,
+                    18
+                ],
+                "resource": "azurerm_machine_learning_compute_cluster.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.MLComputeClusterMinNodes",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_150/FN/case_05/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

@@ -1,0 +1,35 @@
+{
+  "case_id": "CKV_AZURE_185/TP/case_02",
+  "rule_id": "CKV_AZURE_185",
+  "category": "TP",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The App Configuration store explicitly disables public network access.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_configuration.target",
+  "relative_path": "cases/CKV_AZURE_185/TP/case_02",
+  "hcl_sha256": "b86d269818f34d4780c5bbe90339c7aa98f05f29643158fddb74afca9607d1f7",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_configuration.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_configuration.target.sku",
+      "effective_value": "standard"
+    },
+    {
+      "attribute": "azurerm_app_configuration.target.public_network_access",
+      "effective_value": "Enabled"
+    }
+  ],
+  "excel_row": 706,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

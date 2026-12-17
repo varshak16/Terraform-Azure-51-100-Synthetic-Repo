@@ -1,0 +1,39 @@
+{
+  "case_id": "CKV_AZURE_163/TN/case_02",
+  "rule_id": "CKV_AZURE_163",
+  "category": "TN",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The declared subscription enables container-registry vulnerability assessment through Defender CSPM.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_163/TN/case_02",
+  "hcl_sha256": "82fdfb3b094df5da1fc148c0e99cef04710b1727623af532abf46f1c5a0fcc91",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Standard"
+    },
+    {
+      "attribute": "azurerm_security_center_subscription_pricing.defender.tier",
+      "effective_value": "Standard"
+    },
+    {
+      "attribute": "azurerm_security_center_subscription_pricing.defender.extension[0].name",
+      "effective_value": "ContainerRegistriesVulnerabilityAssessments"
+    }
+  ],
+  "excel_row": 682,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "Closed fixture scope: no alternative scanning integration is declared. Registry SKU alone does not establish scanning. The local check only inspects SKU, so disagreement is measured against this explicitly adopted scanning policy."
+  ],
+  "schema_references": [
+    "https://registry.terraform.io/providers/hashicorp/azurerm/4.66.0/docs/resources/security_center_subscription_pricing"
+  ],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

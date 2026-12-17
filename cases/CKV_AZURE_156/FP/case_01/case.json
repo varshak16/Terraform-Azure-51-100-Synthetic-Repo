@@ -1,0 +1,27 @@
+{
+  "case_id": "CKV_AZURE_156/FP/case_01",
+  "rule_id": "CKV_AZURE_156",
+  "category": "FP",
+  "case_number": 1,
+  "scenario": "merged_object",
+  "scenario_description": "A later object overrides an earlier value through merge().",
+  "objective": "The declared SQL database auditing policy explicitly enables log monitoring.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_mssql_database_extended_auditing_policy.target",
+  "relative_path": "cases/CKV_AZURE_156/FP/case_01",
+  "hcl_sha256": "619b76ba5de4a975f9a6af849658104e69e639439dc6a51f5477777d1cde1026",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_mssql_database_extended_auditing_policy.target.log_monitoring_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 674,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

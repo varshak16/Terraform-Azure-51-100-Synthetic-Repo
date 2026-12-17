@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_137/FN/case_02",
+  "rule_id": "CKV_AZURE_137",
+  "category": "FN",
+  "case_number": 2,
+  "scenario": "coalesce_or_concat",
+  "scenario_description": "A null scalar fallback or list concatenation preserves the effective value.",
+  "objective": "The explicit admin_enabled setting is false.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_137/FN/case_02",
+  "hcl_sha256": "5bb75cec9d0dec384d944e5e201606a9aaa3cdd3e33c54d5f97d19dbfe79f194",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.admin_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 653,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

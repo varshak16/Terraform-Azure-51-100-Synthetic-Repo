@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_157/FP/case_03",
+  "rule_id": "CKV_AZURE_157",
+  "category": "FP",
+  "case_number": 3,
+  "scenario": "try_fallback",
+  "scenario_description": "try() falls back after indexing an empty tuple.",
+  "objective": "The explicit data_exfiltration_protection_enabled setting is true.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_synapse_workspace.target",
+  "relative_path": "cases/CKV_AZURE_157/FP/case_03",
+  "hcl_sha256": "c2f170f69664126f132eb0c9e523a873125346977c37b5dce7b26ce4d0080369",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_synapse_workspace.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_synapse_workspace.target.data_exfiltration_protection_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 675,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

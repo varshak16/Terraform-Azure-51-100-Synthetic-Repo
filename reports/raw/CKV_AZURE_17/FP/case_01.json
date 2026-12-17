@@ -1,0 +1,98 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AZURE_17",
+                "bc_check_id": null,
+                "check_name": "Ensure the web app has 'Client Certificates (Incoming client certificates)' set",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "client_cert_enabled/[0]"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_app_service\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  name                = merge({ effective = null }, { effective = \"synthetic-target\" }).effective\n"
+                    ],
+                    [
+                        9,
+                        "  resource_group_name = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        10,
+                        "  location            = \"eastus\"\n"
+                    ],
+                    [
+                        11,
+                        "  app_service_plan_id = \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Web/serverfarms/fixture\"\n"
+                    ],
+                    [
+                        12,
+                        "  site_config {\n"
+                    ],
+                    [
+                        13,
+                        "\n"
+                    ],
+                    [
+                        14,
+                        "  }\n"
+                    ],
+                    [
+                        15,
+                        "  client_cert_enabled = merge({ effective = false }, { effective = true }).effective\n"
+                    ],
+                    [
+                        16,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_17/FP/case_01/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_17/FP/case_01/main.tf",
+                "file_line_range": [
+                    7,
+                    16
+                ],
+                "resource": "azurerm_app_service.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.AppServiceClientCertificate",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_17/FP/case_01/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

@@ -1,0 +1,17 @@
+{
+  "rule_count": 50,
+  "case_count": 1000,
+  "parsed_hcl_files": 1000,
+  "category_counts": {
+    "TP": 250,
+    "TN": 250,
+    "FP": 250,
+    "FN": 250
+  },
+  "workbook_unchanged": true,
+  "source_fingerprints_match": true,
+  "errors": [],
+  "status": "PASSED",
+  "provider_schema_validated": false,
+  "azure_resources_deployed": false
+}

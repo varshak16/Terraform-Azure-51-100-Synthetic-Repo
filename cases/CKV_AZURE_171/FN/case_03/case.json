@@ -1,0 +1,29 @@
+{
+  "case_id": "CKV_AZURE_171/FN/case_03",
+  "rule_id": "CKV_AZURE_171",
+  "category": "FN",
+  "case_number": 3,
+  "scenario": "try_fallback",
+  "scenario_description": "try() falls back after indexing an empty tuple.",
+  "objective": "The AKS cluster explicitly selects an automatic upgrade channel.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kubernetes_cluster.target",
+  "relative_path": "cases/CKV_AZURE_171/FN/case_03",
+  "hcl_sha256": "d44793b746c0b6948e6807e4358bd8f953f1609999b2e13e115a55bc4713c84d",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.name",
+      "effective_value": "synthetic-target"
+    }
+  ],
+  "excel_row": 691,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "The noncompliant resource omits automatic upgrades in the closed fixture scope. Cases 1\u20132 use the legacy attribute name."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,20 @@
+# CKV_AZURE_15/TN/case_02
+# Intent: TN; policy ground truth: COMPLIANT.
+# The explicitly declared minimum TLS version is at least TLS 1.2.
+# Values are resolved through named locals.
+# See case.json and reports for actual results; category is not an observed result.
+
+locals {
+  probe_01 = "synthetic-target"
+  probe_02 = "1.2"
+}
+
+resource "azurerm_linux_web_app" "target" {
+  name                = local.probe_01
+  resource_group_name = "synthetic-rg"
+  location            = "eastus"
+  service_plan_id     = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/synthetic-rg/providers/Microsoft.Web/serverfarms/fixture"
+  site_config {
+    minimum_tls_version = local.probe_02
+  }
+}

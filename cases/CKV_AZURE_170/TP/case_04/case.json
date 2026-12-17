@@ -1,0 +1,35 @@
+{
+  "case_id": "CKV_AZURE_170/TP/case_04",
+  "rule_id": "CKV_AZURE_170",
+  "category": "TP",
+  "case_number": 4,
+  "scenario": "map_lookup",
+  "scenario_description": "A map lookup selects the effective control value.",
+  "objective": "The workload requires an SLA-backed AKS tier: Standard or Premium.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_kubernetes_cluster.target",
+  "relative_path": "cases/CKV_AZURE_170/TP/case_04",
+  "hcl_sha256": "df49deb9d053f0483b48d3b94d34dea7a65fe72662c82a00c51bb5f94c361a80",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_kubernetes_cluster.target.sku_tier",
+      "effective_value": "Free"
+    }
+  ],
+  "excel_row": 690,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "Premium includes the uptime SLA. The local implementation accepts only Standard."
+  ],
+  "schema_references": [
+    "https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers"
+  ],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

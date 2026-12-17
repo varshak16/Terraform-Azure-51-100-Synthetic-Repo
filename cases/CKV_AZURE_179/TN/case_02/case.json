@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_179/TN/case_02",
+  "rule_id": "CKV_AZURE_179",
+  "category": "TN",
+  "case_number": 2,
+  "scenario": "local",
+  "scenario_description": "Values are resolved through named locals.",
+  "objective": "The VM explicitly enables provision_vm_agent under the adopted operations recommendation.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_linux_virtual_machine_scale_set.target",
+  "relative_path": "cases/CKV_AZURE_179/TN/case_02",
+  "hcl_sha256": "5aafbd8dbf34175765a1c0426cb8652348b88cbeb7be64bcbc22bbb78c64cd30",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_linux_virtual_machine_scale_set.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_linux_virtual_machine_scale_set.target.provision_vm_agent",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 699,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "CKV_AZURE_167/FN/case_02",
+  "rule_id": "CKV_AZURE_167",
+  "category": "FN",
+  "case_number": 2,
+  "scenario": "coalesce_or_concat",
+  "scenario_description": "A null scalar fallback or list concatenation preserves the effective value.",
+  "objective": "The Premium registry has enabled retention of untagged manifests.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_167/FN/case_02",
+  "hcl_sha256": "8205a1151038cccf9fea5c406860ae97392c23e068918a3a5ef13ae19897ba01",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.retention_policy[0].enabled",
+      "effective_value": false
+    },
+    {
+      "attribute": "azurerm_container_registry.target.retention_policy[0].days",
+      "effective_value": 14
+    }
+  ],
+  "excel_row": 686,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "Cases 1\u20132 use the legacy retention block; 3\u20135 use the scalar attribute or its absence. No explicit retention policy is assumed externally."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_176/FP/case_04",
+  "rule_id": "CKV_AZURE_176",
+  "category": "FP",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "The resource declares a managed identity for the fixture's required identity-based integration.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_web_pubsub.target",
+  "relative_path": "cases/CKV_AZURE_176/FP/case_04",
+  "hcl_sha256": "70f1ccd36db0307f16f2c416f238e15d49862b4c4ddd7733ab8abe4ab8f429c4",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_web_pubsub.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_web_pubsub.target.identity[0].type",
+      "effective_value": "SystemAssigned"
+    }
+  ],
+  "excel_row": 696,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

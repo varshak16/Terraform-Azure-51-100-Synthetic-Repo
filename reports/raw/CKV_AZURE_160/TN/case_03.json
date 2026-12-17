@@ -1,0 +1,126 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AZURE_160",
+                "bc_check_id": null,
+                "check_name": "Ensure that HTTP (port 80) access is restricted from the internet",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        17,
+                        "resource \"azurerm_network_security_rule\" \"target\" {\n"
+                    ],
+                    [
+                        18,
+                        "  resource_group_name         = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        19,
+                        "  network_security_group_name = \"fixture\"\n"
+                    ],
+                    [
+                        20,
+                        "  name                        = \"http-policy\"\n"
+                    ],
+                    [
+                        21,
+                        "  priority                    = 100\n"
+                    ],
+                    [
+                        22,
+                        "  direction                   = \"Inbound\"\n"
+                    ],
+                    [
+                        23,
+                        "  access                      = \"Allow\"\n"
+                    ],
+                    [
+                        24,
+                        "  protocol                    = \"Tcp\"\n"
+                    ],
+                    [
+                        25,
+                        "  source_port_range           = \"*\"\n"
+                    ],
+                    [
+                        26,
+                        "  destination_port_range      = var.probe_01\n"
+                    ],
+                    [
+                        27,
+                        "  destination_address_prefix  = \"*\"\n"
+                    ],
+                    [
+                        28,
+                        "  source_address_prefix       = var.probe_02\n"
+                    ],
+                    [
+                        29,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_160/TN/case_03/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_160/TN/case_03/main.tf",
+                "file_line_range": [
+                    17,
+                    29
+                ],
+                "resource": "azurerm_network_security_rule.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.NSGRuleHTTPAccessRestricted",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_160/TN/case_03/main.tf",
+                "breadcrumbs": {
+                    "destination_port_range": [
+                        {
+                            "type": "variable",
+                            "name": "probe_01",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_160/TN/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ],
+                    "source_address_prefix": [
+                        {
+                            "type": "variable",
+                            "name": "probe_02",
+                            "path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_160/TN/case_03/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            }
+        ],
+        "failed_checks": [],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

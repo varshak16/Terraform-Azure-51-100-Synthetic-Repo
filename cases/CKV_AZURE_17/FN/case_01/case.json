@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_17/FN/case_01",
+  "rule_id": "CKV_AZURE_17",
+  "category": "FN",
+  "case_number": 1,
+  "scenario": "merged_object",
+  "scenario_description": "A later object overrides an earlier value through merge().",
+  "objective": "The client-certificate flag is enabled for a workload requiring client certificates.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_service.target",
+  "relative_path": "cases/CKV_AZURE_17/FN/case_01",
+  "hcl_sha256": "dd29cac1f367d59971998fb4888fc2a78a78ca9ecf2d303b6352024b00ce5f40",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_service.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_service.target.client_cert_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 689,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

@@ -1,0 +1,116 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AZURE_160",
+                "bc_check_id": null,
+                "check_name": "Ensure that HTTP (port 80) access is restricted from the internet",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "access",
+                        "direction",
+                        "protocol",
+                        "destination_port_range",
+                        "destination_port_ranges",
+                        "source_address_prefix",
+                        "source_address_prefixes"
+                    ]
+                },
+                "code_block": [
+                    [
+                        7,
+                        "resource \"azurerm_network_security_rule\" \"target\" {\n"
+                    ],
+                    [
+                        8,
+                        "  resource_group_name         = \"synthetic-rg\"\n"
+                    ],
+                    [
+                        9,
+                        "  network_security_group_name = \"fixture\"\n"
+                    ],
+                    [
+                        10,
+                        "  name                        = \"http-policy\"\n"
+                    ],
+                    [
+                        11,
+                        "  priority                    = 100\n"
+                    ],
+                    [
+                        12,
+                        "  direction                   = \"Inbound\"\n"
+                    ],
+                    [
+                        13,
+                        "  access                      = \"Allow\"\n"
+                    ],
+                    [
+                        14,
+                        "  protocol                    = \"Tcp\"\n"
+                    ],
+                    [
+                        15,
+                        "  source_port_range           = \"*\"\n"
+                    ],
+                    [
+                        16,
+                        "  destination_port_range      = \"80\"\n"
+                    ],
+                    [
+                        17,
+                        "  destination_address_prefix  = \"*\"\n"
+                    ],
+                    [
+                        18,
+                        "  source_address_prefix       = \"*\"\n"
+                    ],
+                    [
+                        19,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_160/TP/case_01/main.tf",
+                "repo_file_path": "/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_160/TP/case_01/main.tf",
+                "file_line_range": [
+                    7,
+                    19
+                ],
+                "resource": "azurerm_network_security_rule.target",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.azure.NSGRuleHTTPAccessRestricted",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/Users/varshakawade/IAC/IACProdTesting/Terraform-Azure-51-100-Synthetic-Repo/cases/CKV_AZURE_160/TP/case_01/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 1,
+        "checkov_version": "3.4.5"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}

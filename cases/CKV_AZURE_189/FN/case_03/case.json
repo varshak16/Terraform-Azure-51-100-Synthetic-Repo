@@ -1,0 +1,43 @@
+{
+  "case_id": "CKV_AZURE_189/FN/case_03",
+  "rule_id": "CKV_AZURE_189",
+  "category": "FN",
+  "case_number": 3,
+  "scenario": "try_fallback",
+  "scenario_description": "try() falls back after indexing an empty tuple.",
+  "objective": "Key Vault public access is disabled or limited by a default-Deny ACL to the declared trusted source.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_key_vault.target",
+  "relative_path": "cases/CKV_AZURE_189/FN/case_03",
+  "hcl_sha256": "d8fdb380d0f230a9aeee04a1451563c0f786f11aeff5e03e6130d856e5222269",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_key_vault.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_key_vault.target.public_network_access_enabled",
+      "effective_value": true
+    },
+    {
+      "attribute": "azurerm_key_vault.target.network_acls[0].default_action",
+      "effective_value": "Allow"
+    },
+    {
+      "attribute": "azurerm_key_vault.target.network_acls[0].ip_rules",
+      "effective_value": [
+        "203.0.113.10/32"
+      ]
+    }
+  ],
+  "excel_row": 710,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [
+    "A nonempty allowlist with default_action=Allow does not restrict public access. The oracle evaluates the ACL default, independently of the local check's nonempty-list shortcut."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

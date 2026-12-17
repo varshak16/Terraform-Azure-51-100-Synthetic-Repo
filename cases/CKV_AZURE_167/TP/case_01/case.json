@@ -1,0 +1,37 @@
+{
+  "case_id": "CKV_AZURE_167/TP/case_01",
+  "rule_id": "CKV_AZURE_167",
+  "category": "TP",
+  "case_number": 1,
+  "scenario": "literal",
+  "scenario_description": "Direct literal declarations establish the baseline.",
+  "objective": "The Premium registry has enabled retention of untagged manifests.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_167/TP/case_01",
+  "hcl_sha256": "c005d6ac99a419345e92a4f9491948f16ba6ef5697602438c00ab2a3e6196e8e",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.retention_policy[0].enabled",
+      "effective_value": false
+    },
+    {
+      "attribute": "azurerm_container_registry.target.retention_policy[0].days",
+      "effective_value": 7
+    }
+  ],
+  "excel_row": 686,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "Cases 1\u20132 use the legacy retention block; 3\u20135 use the scalar attribute or its absence. No explicit retention policy is assumed externally."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

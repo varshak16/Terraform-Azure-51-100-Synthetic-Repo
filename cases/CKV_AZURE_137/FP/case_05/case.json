@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_137/FP/case_05",
+  "rule_id": "CKV_AZURE_137",
+  "category": "FP",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "The explicit admin_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_137/FP/case_05",
+  "hcl_sha256": "11153852ff6f615fd2fba346b1d17fee6e8c92143be329a57e70e656b69c1ba0",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.admin_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 653,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

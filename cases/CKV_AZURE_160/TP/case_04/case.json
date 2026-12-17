@@ -1,0 +1,37 @@
+{
+  "case_id": "CKV_AZURE_160/TP/case_04",
+  "rule_id": "CKV_AZURE_160",
+  "category": "TP",
+  "case_number": 4,
+  "scenario": "map_lookup",
+  "scenario_description": "A map lookup selects the effective control value.",
+  "objective": "No explicit NSG allow rule permits Internet TCP ingress to port 80.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_network_security_group.target",
+  "relative_path": "cases/CKV_AZURE_160/TP/case_04",
+  "hcl_sha256": "6c1680a5c7403cf3cee35711cf725edc850374c0c6ea043f06401f079cd4c6dd",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_network_security_group.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_network_security_group.target.security_rule[0].destination_port_range",
+      "effective_value": "80"
+    },
+    {
+      "attribute": "azurerm_network_security_group.target.security_rule[0].source_address_prefix",
+      "effective_value": "::/0"
+    }
+  ],
+  "excel_row": 679,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [
+    "The oracle concerns this explicit rule's TCP/80 allowance, not deployed reachability or other NSG priorities."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

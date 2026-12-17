@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_179/TN/case_05",
+  "rule_id": "CKV_AZURE_179",
+  "category": "TN",
+  "case_number": 5,
+  "scenario": "conditional",
+  "scenario_description": "A known conditional selects the effective control value.",
+  "objective": "The VM explicitly enables provision_vm_agent under the adopted operations recommendation.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_windows_virtual_machine.target",
+  "relative_path": "cases/CKV_AZURE_179/TN/case_05",
+  "hcl_sha256": "d4b2833ce89b2825a4b50145247a2db3caed1a5ace4664f8b8657959c067ab42",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_windows_virtual_machine.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_windows_virtual_machine.target.provision_vm_agent",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 699,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

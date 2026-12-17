@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_140/FP/case_02",
+  "rule_id": "CKV_AZURE_140",
+  "category": "FP",
+  "case_number": 2,
+  "scenario": "coalesce_or_concat",
+  "scenario_description": "A null scalar fallback or list concatenation preserves the effective value.",
+  "objective": "The explicit local_authentication_disabled setting is true.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_cosmosdb_account.target",
+  "relative_path": "cases/CKV_AZURE_140/FP/case_02",
+  "hcl_sha256": "f72a52453290747c8c7fa7df6d1d26f6e6e9737a664cceb84e0834249b442200",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_cosmosdb_account.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_cosmosdb_account.target.local_authentication_disabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 657,
+  "catalog_status": "ACCEPTED WITH MODIFICATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

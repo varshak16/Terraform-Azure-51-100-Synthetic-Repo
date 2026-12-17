@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_148/FP/case_01",
+  "rule_id": "CKV_AZURE_148",
+  "category": "FP",
+  "case_number": 1,
+  "scenario": "merged_object",
+  "scenario_description": "A later object overrides an earlier value through merge().",
+  "objective": "The resource explicitly requires TLS 1.2 rather than TLS 1.0 or 1.1.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_redis_cache.target",
+  "relative_path": "cases/CKV_AZURE_148/FP/case_01",
+  "hcl_sha256": "8d37874055d6a78e9a640a5ef2882abb2a1f3024ec52a2f0216314c6a292bcfd",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_redis_cache.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_redis_cache.target.minimum_tls_version",
+      "effective_value": "1.2"
+    }
+  ],
+  "excel_row": 665,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

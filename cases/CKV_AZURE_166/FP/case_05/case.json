@@ -1,0 +1,33 @@
+{
+  "case_id": "CKV_AZURE_166/FP/case_05",
+  "rule_id": "CKV_AZURE_166",
+  "category": "FP",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "The explicit quarantine_policy_enabled setting is true.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_166/FP/case_05",
+  "hcl_sha256": "42b3037c9af4af4f801c0f4a397cd14ffb369a423c21299ba9f69af06e4e180c",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    },
+    {
+      "attribute": "azurerm_container_registry.target.quarantine_policy_enabled",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 685,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "This fixture checks the quarantine flag only; enabled quarantine does not prove image scanning or verification."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

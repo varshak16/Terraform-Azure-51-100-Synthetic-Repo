@@ -1,0 +1,29 @@
+{
+  "case_id": "CKV_AZURE_167/FN/case_04",
+  "rule_id": "CKV_AZURE_167",
+  "category": "FN",
+  "case_number": 4,
+  "scenario": "json_roundtrip",
+  "scenario_description": "jsonencode()/jsondecode() preserve the control value and its type.",
+  "objective": "The Premium registry has enabled retention of untagged manifests.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_container_registry.target",
+  "relative_path": "cases/CKV_AZURE_167/FN/case_04",
+  "hcl_sha256": "6f3ed7e4218697a5beb66d2bd767405f5bf9347eb7462d7b7b77d7f4d9061d13",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_container_registry.target.sku",
+      "effective_value": "Premium"
+    }
+  ],
+  "excel_row": 686,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "Cases 1\u20132 use the legacy retention block; 3\u20135 use the scalar attribute or its absence. No explicit retention policy is assumed externally."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

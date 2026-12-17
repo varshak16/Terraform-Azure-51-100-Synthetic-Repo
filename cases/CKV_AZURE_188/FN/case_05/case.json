@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_188/FN/case_05",
+  "rule_id": "CKV_AZURE_188",
+  "category": "FN",
+  "case_number": 5,
+  "scenario": "for_expression",
+  "scenario_description": "A singleton for-expression reconstructs the effective value.",
+  "objective": "The App Configuration store uses Standard under the adopted availability recommendation.",
+  "ground_truth": "NONCOMPLIANT",
+  "expected_correct_result": "FAILED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_app_configuration.target",
+  "relative_path": "cases/CKV_AZURE_188/FN/case_05",
+  "hcl_sha256": "89d7710bd2422010a8c609b6ce7a13e00ef76c1dc2b9192be2cf3505d2ac4df0",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_app_configuration.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_app_configuration.target.sku",
+      "effective_value": "free"
+    }
+  ],
+  "excel_row": 709,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

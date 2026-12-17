@@ -1,0 +1,33 @@
+{
+  "case_id": "CKV_AZURE_158/TN/case_04",
+  "rule_id": "CKV_AZURE_158",
+  "category": "TN",
+  "case_number": 4,
+  "scenario": "map_lookup",
+  "scenario_description": "A map lookup selects the effective control value.",
+  "objective": "The explicit public_network_access_enabled setting is false.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "PASSED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_databricks_workspace.target",
+  "relative_path": "cases/CKV_AZURE_158/TN/case_04",
+  "hcl_sha256": "0dc7951b82e09486fb9e13a3112668eda829b3f2707a157f3f35ac521cc25958",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_databricks_workspace.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_databricks_workspace.target.public_network_access_enabled",
+      "effective_value": false
+    }
+  ],
+  "excel_row": 676,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [
+    "The oracle covers the public-network flag; actual Private Link connectivity is outside this static test."
+  ],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}

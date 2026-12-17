@@ -1,0 +1,31 @@
+{
+  "case_id": "CKV_AZURE_179/FP/case_01",
+  "rule_id": "CKV_AZURE_179",
+  "category": "FP",
+  "case_number": 1,
+  "scenario": "merged_object",
+  "scenario_description": "A later object overrides an earlier value through merge().",
+  "objective": "The VM explicitly enables provision_vm_agent under the adopted operations recommendation.",
+  "ground_truth": "COMPLIANT",
+  "expected_correct_result": "PASSED",
+  "intended_scanner_result": "FAILED",
+  "classification_status": "UNVERIFIED",
+  "target_resource": "azurerm_windows_virtual_machine.target",
+  "relative_path": "cases/CKV_AZURE_179/FP/case_01",
+  "hcl_sha256": "1e024de794a71241c506cd57a078ddc6c36f77c2dc6c4e3b625f4f39b90c43f6",
+  "semantic_inputs": [
+    {
+      "attribute": "azurerm_windows_virtual_machine.target.name",
+      "effective_value": "synthetic-target"
+    },
+    {
+      "attribute": "azurerm_windows_virtual_machine.target.provision_vm_agent",
+      "effective_value": true
+    }
+  ],
+  "excel_row": 699,
+  "catalog_status": "RECOMMENDATION",
+  "notes": [],
+  "schema_references": [],
+  "scope": "Static HCL scanner fixture; provider-schema validation and deployment are not asserted."
+}
